@@ -62,7 +62,7 @@
     ],
     "test:ci": [
       "@test:load-fixtures",
-      "@test --log-junit=junit.xml --coverage-clover=clover.xml"
+      "sh tests/ci.sh"
     ],
     "php-cs-fixer": "@php-cs-fixer:fix --dry-run",
     "php-cs-fixer:fix": "tools/vendor/bin/php-cs-fixer fix --show-progress=dots --diff --config=.php-cs-fixer.dist.php",
@@ -82,13 +82,10 @@
       "@test:ci"
     ],
     "lint:ci": [
-      "@php-cs-fixer",
-      "@lint:analysis"
-    ],
-    "lint:analysis": [
       "@rector",
-      "@phpstan --error-format=github"
-    ]
+      "composer phpstan -- --error-format=checkstyle --no-progress > \"${CI_REPORTS_DIR:-tools/cache}/phpstan.xml\""
+    ],
+    "lint:format": "composer php-cs-fixer -- --format=checkstyle --show-progress=none > \"${CI_REPORTS_DIR:-tools/cache}/php-cs-fixer.xml\""
   },
   "config": {
     "optimize-autoloader": true,

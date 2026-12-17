@@ -25,7 +25,8 @@ jobs:
           persist-credentials: false
 
       - name: ⚙️ Setup PHP, with composer and extensions
-        uses: hoverkraft-tech/ci-github-php/actions/setup-php@63aed766521b3b3bff31c4d36f59b2916e90a361 # 2.0.3
+        # TODO: Use a release containing https://github.com/hoverkraft-tech/ci-github-php/pull/34.
+        uses: hoverkraft-tech/ci-github-php/actions/setup-php@4dec1005e6e0912e99c48463516f812916fcbd75 # PR #34 (unreleased)
         with:
           ignore-plugins: "false"
           # Referential generation invokes PHP CS Fixer, whose supported syntax stops at PHP 8.5.
@@ -38,7 +39,7 @@ jobs:
         run: composer run-script ci
 
       - name: Create and merge validated CSS Referential update
-        uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@a86c260e07b11a7a0ca3b7205bbdba9908230917 # 4.3.0
+        uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@8a59f38999bcf4993b2edcaa43522d5d3d39078f # 7.0.2
         with:
           branch: update-css-referential
           bypass-branch-protection: "false"

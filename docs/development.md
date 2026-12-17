@@ -37,6 +37,15 @@ make lint-fix
 make ci
 ```
 
+Run `make test-ci` to refresh fixtures and write `junit.xml` and `clover.xml` in
+the project root. In GitHub Actions, the PHP test action sets `CI_REPORTS_DIR`
+for each runtime and enables `CI_TEST_COVERAGE` only on the newest one.
+
+PHPStan and PHP CS Fixer write Checkstyle reports in their respective lint jobs.
+Rector reports findings in the analysis log. The shared CI workflow publishes
+one report for the matrix and sends coverage to Codecov. The separate
+`CI complete` job requires all checks and report publication to succeed.
+
 ## CSS reference data
 
 Regenerate the checked-in CSS references from W3C and MDN data with:
