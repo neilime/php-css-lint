@@ -208,6 +208,23 @@ class LinterTest extends TestCase
         $this->assertErrorsEquals([], $errors, json_encode($errors, JSON_PRETTY_PRINT));
     }
 
+    public function testUnclosedCommentIsReportedAtEndOfInput(): void
+    {
+        // Arrange
+        $css = '/* comment';
+
+        // Act
+        $errors = iterator_to_array($this->linter->lintString($css), false);
+
+        // Assert
+        $this->assertSame([
+            'key' => 'unclosed_token',
+            'message' => 'comment - Unclosed "comment" detected',
+            'start' => ['line' => 1, 'column' => 1],
+            'end' => ['line' => 1, 'column' => 11],
+        ], $errors[0]->jsonSerialize());
+    }
+
     public function validCommentContainingCssSyntaxProvider(): array
     {
         return [

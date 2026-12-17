@@ -104,6 +104,32 @@ class IndentationTokenLinterTest extends TestCase
         ], $errors);
     }
 
+    public function testMixedInvalidIndentationReportsSeparateCharacterRanges(): void
+    {
+        // Arrange
+        $this->configuration->setAllowedIndentationChars([]);
+        $token = new WhitespaceToken("  \t", new Position(1, 1), new Position(1, 4));
+
+        // Act
+        $errors = $this->linter->lint($token);
+
+        // Assert
+        $this->assertErrorsEquals([
+            [
+                'key' => 'invalid_indentation_character',
+                'message' => 'whitespace - Unexpected char " "',
+                'start' => ['line' => 1, 'column' => 1],
+                'end' => ['line' => 1, 'column' => 3],
+            ],
+            [
+                'key' => 'invalid_indentation_character',
+                'message' => 'whitespace - Unexpected char "\t"',
+                'start' => ['line' => 1, 'column' => 3],
+                'end' => ['line' => 1, 'column' => 4],
+            ],
+        ], $errors);
+    }
+
     public function testLintWithMultipleAllowedCharacters(): void
     {
         // Arrange
