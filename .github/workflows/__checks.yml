@@ -1,0 +1,49 @@
+name: Internal - CI checks
+on:
+  workflow_call:
+    outputs:
+      job-results:
+        description: Every check result, supplied automatically by GitHub.
+        value: ${{ toJSON(jobs) }}
+      documentation-artifact-id:
+        description: Generated PHP API documentation.
+        value: ${{ jobs.documentation.outputs.artifact-id }}
+permissions: {}
+jobs:
+  php:
+    # TODO: Use a release containing https://github.com/hoverkraft-tech/ci-github-php/pull/34.
+    uses: hoverkraft-tech/ci-github-php/.github/workflows/continuous-integration.yml@4dec1005e6e0912e99c48463516f812916fcbd75 # PR #34 (unreleased)
+    permissions:
+      actions: read
+      contents: read
+    with:
+      ignore-plugins: false
+      test: '{"cache":".cache"}'
+      package: |
+        {
+          "tests": "php-css-lint '.example { color: red; }'\nif php-css-lint '.example { unknown-property: invalid; }'; then\n  echo 'Invalid CSS unexpectedly passed validation.' >&2\n  exit 1\nfi"
+        }
+  formatting:
+    name: PHP CS Fixer
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hoverkraft-tech/ci-github-php/actions/setup-php@4dec1005e6e0912e99c48463516f812916fcbd75 # PR #34 (unreleased)
+        with:
+          # PHP CS Fixer supports syntax through 8.5; analysis, tests and packaging use the newest discovered PHP.
+          # https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/blob/v3.95.32/src/ConfigInterface.php
+          php-version: "8.5"
+          coverage: none
+          ignore-plugins: false
+      - uses: hoverkraft-tech/ci-github-php/actions/lint@4dec1005e6e0912e99c48463516f812916fcbd75 # PR #34 (unreleased)
+        with:
+          command: lint:format
+  documentation:
+    uses: hoverkraft-tech/ci-github-php/.github/workflows/documentation.yml@4dec1005e6e0912e99c48463516f812916fcbd75 # PR #34 (unreleased)
+    permissions:
+      contents: read

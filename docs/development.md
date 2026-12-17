@@ -23,6 +23,10 @@ make test
 
 ## Fix code linting
 
+PHP CS Fixer currently supports syntax through PHP 8.5. The formatting targets
+build and use a separate PHP 8.5 image. Rector, PHPStan and tests use the selected
+project runtime, including PHP 8.6. No compatibility checks are disabled.
+
 ```sh
 make lint-fix
 ```
@@ -33,16 +37,26 @@ make lint-fix
 make ci
 ```
 
+Run `make test-ci` to refresh fixtures and write `junit.xml` and `clover.xml` in
+the project root. In GitHub Actions, the PHP test action sets `CI_REPORTS_DIR`
+for each runtime and enables `CI_TEST_COVERAGE` only on the newest one.
+
+PHPStan and PHP CS Fixer write Checkstyle reports in their respective lint jobs.
+Rector reports findings in the analysis log. The shared CI workflow publishes
+one report for the matrix and sends coverage to Codecov. The separate
+`CI complete` job requires all checks and report publication to succeed.
+
 ## CSS reference data
 
 Regenerate the checked-in CSS references from W3C and MDN data with:
 
 ```sh
-composer generate-css-referentials
+make generate-css-referentials
 ```
 
 The scheduled `Update CSS Referential` workflow runs every Sunday and can also be
-started manually from `main`. It regenerates the references, runs `composer ci`,
+started manually from `main`. It uses PHP 8.5 for the formatter, regenerates the
+references, runs `composer ci`,
 then uses the shared `create-and-merge-pull-request` action to commit only
 `src/CssLint/Referential` and merge the update. A validation failure prevents the
 PR update and merge. Concurrent updates are serialized.

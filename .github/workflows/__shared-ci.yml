@@ -1,25 +1,42 @@
-name: Shared - Continuous Integration for common tasks
+name: Shared - Continuous Integration
 on:
   workflow_call:
     outputs:
       documentation-artifact-id:
         description: Generated PHP API documentation.
-        value: ${{ jobs.documentation.outputs.artifact-id }}
+        value: ${{ jobs.checks.outputs.documentation-artifact-id }}
+
 permissions: {}
+
 jobs:
   checks:
-    uses: hoverkraft-tech/ci-github-php/.github/workflows/continuous-integration.yml@b81aa7b46f6b7a18ff1d9582c918cc1cc8296b98 # 2.0.0
+    uses: $/.github/workflows/__checks.yml
     permissions:
+      actions: read
       contents: read
+
+  reports:
+    if: always()
+    needs: checks
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/publish-ci-reports.yml@8a59f38999bcf4993b2edcaa43522d5d3d39078f # 7.0.2
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: write
+      code-quality: write
       id-token: write
+      security-events: write
     with:
-      ignore-plugins: false
-      test: '{"coverage":"codecov","cache":".cache"}'
-      package: |
-        {
-          "tests": "php-css-lint '.example { color: red; }'\nif php-css-lint '.example { unknown-property: invalid; }'; then\n  echo 'Invalid CSS unexpectedly passed validation.' >&2\n  exit 1\nfi"
-        }
-  documentation:
-    uses: hoverkraft-tech/ci-github-php/.github/workflows/documentation.yml@b81aa7b46f6b7a18ff1d9582c918cc1cc8296b98 # 2.0.0
-    permissions:
-      contents: read
+      job-results: ${{ needs.checks.outputs.job-results || toJSON(needs) }}
+      test-coverage-reporters: |
+        auto
+        codecov
+
+  complete:
+    name: CI complete
+    if: always()
+    needs: [checks, reports]
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/check-jobs.yml@8a59f38999bcf4993b2edcaa43522d5d3d39078f # 7.0.2
+    permissions: {}
+    with:
+      job-results: ${{ toJSON(needs) }}
