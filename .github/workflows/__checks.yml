@@ -22,7 +22,7 @@ jobs:
 
   php:
     # FIXME: Pin the release that includes https://github.com/hoverkraft-tech/ci-github-php/pull/58
-    uses: hoverkraft-tech/ci-github-php/.github/workflows/continuous-integration.yml@ba2b0b7d6103adc78552d213caa6b4b922648a19 # PR #58
+    uses: hoverkraft-tech/ci-github-php/.github/workflows/continuous-integration.yml@ce1de33a20e028d3fbc3c3320f70034d5fde5fb5 # PR #58 (merged)
     permissions:
       actions: read
       contents: read
