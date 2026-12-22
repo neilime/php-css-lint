@@ -10,11 +10,13 @@ use CssLint\LintErrorKey;
 use CssLint\Position;
 use PHPUnit\Framework\TestCase;
 use Exception;
+use Override;
 
 class PlainFormatterTest extends TestCase
 {
     private PlainFormatter $formatter;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

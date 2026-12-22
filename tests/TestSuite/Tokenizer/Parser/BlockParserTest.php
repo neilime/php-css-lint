@@ -8,11 +8,13 @@ use CssLint\Token\BlockToken;
 use CssLint\Tokenizer\Parser\BlockParser;
 use CssLint\Tokenizer\TokenizerContext;
 use Tests\TestSuite\TestCase;
+use Override;
 
 class BlockParserTest extends TestCase
 {
     private BlockParser $parser;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

@@ -8,6 +8,7 @@ use CssLint\Token\AbstractToken;
 use CssLint\Tokenizer\TokenizerContext;
 use JsonSerializable;
 use Stringable;
+use Override;
 
 /**
  * @phpstan-import-type SerializedPosition from Position
@@ -53,6 +54,7 @@ class LintError implements JsonSerializable, Stringable
      *
      * @return string
      */
+    #[Override]
     public function __toString(): string
     {
         return sprintf(
@@ -71,6 +73,7 @@ class LintError implements JsonSerializable, Stringable
      *
      * @return SerializedLintError
      */
+    #[Override]
     public function jsonSerialize(): array
     {
         return [

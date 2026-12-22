@@ -6,6 +6,7 @@ namespace CssLint\Token;
 
 use CssLint\Position;
 use CssLint\Tokenizer\TokenizerContext;
+use Override;
 
 /**
  * @phpstan-extends AbstractToken<string, string>
@@ -17,6 +18,7 @@ class WhitespaceToken extends AbstractToken implements TokenBoundary
         parent::__construct('whitespace', $value, $start, $end);
     }
 
+    #[Override]
     public function getValue(): string
     {
         return $this->data;
@@ -32,6 +34,7 @@ class WhitespaceToken extends AbstractToken implements TokenBoundary
      * Check if this token can transition to another token type
      * @param class-string<Token> $tokenClass
      */
+    #[Override]
     public function canTransitionTo(string $tokenClass, TokenizerContext $tokenizerContext): bool
     {
         return $tokenClass !== WhitespaceToken::class;

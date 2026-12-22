@@ -11,6 +11,7 @@ use CssLint\Tokenizer\TokenizerContext;
 use CssLint\Tokenizer\TokenizerContextInspector;
 use CssLint\Tokenizer\TokenizerStringInspector;
 use LogicException;
+use Override;
 
 /**
  * @extends AbstractParser<WhitespaceToken>
@@ -20,6 +21,7 @@ class WhitespaceParser extends AbstractParser
     /**
      * @return class-string<WhitespaceToken>
      */
+    #[Override]
     public function getHandledTokenClass(): string
     {
         return WhitespaceToken::class;
@@ -28,6 +30,7 @@ class WhitespaceParser extends AbstractParser
     /**
      * Performs parsing tokenizer current context, check end of line part
      */
+    #[Override]
     public function parseCurrentContext(TokenizerContext $tokenizerContext): WhitespaceToken|LintError|null
     {
         $tokenizerContextInspector = new TokenizerContextInspector($tokenizerContext);

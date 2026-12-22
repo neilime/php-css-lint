@@ -8,6 +8,7 @@ use CssLint\Token\Token;
 use CssLint\Tokenizer\TokenizerContext;
 use CssLint\Tokenizer\TokenizerContextInspector;
 use PHPUnit\Framework\TestCase;
+use Override;
 
 class TokenizerContextInspectorTest extends TestCase
 {
@@ -15,6 +16,7 @@ class TokenizerContextInspectorTest extends TestCase
 
     private TokenizerContextInspector $inspector;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

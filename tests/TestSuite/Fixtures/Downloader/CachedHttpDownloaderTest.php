@@ -13,17 +13,20 @@ use Tests\Fixtures\Downloader\CachedHttpDownloader;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use ReflectionClass;
+use Override;
 
 class CachedHttpDownloaderTest extends TestCase
 {
     private string $tempCacheDir;
 
+    #[Override]
     protected function setUp(): void
     {
         $this->tempCacheDir = sys_get_temp_dir() . '/test_cache_' . uniqid();
         mkdir($this->tempCacheDir, 0o777, true);
     }
 
+    #[Override]
     protected function tearDown(): void
     {
         $this->removeDirectory($this->tempCacheDir);

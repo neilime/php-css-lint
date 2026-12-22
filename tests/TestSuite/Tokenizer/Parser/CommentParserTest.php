@@ -9,11 +9,13 @@ use CssLint\Token\CommentToken;
 use CssLint\Tokenizer\Parser\CommentParser;
 use CssLint\Tokenizer\TokenizerContext;
 use Tests\TestSuite\TestCase;
+use Override;
 
 class CommentParserTest extends TestCase
 {
     private CommentParser $parser;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

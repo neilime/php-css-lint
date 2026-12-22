@@ -10,6 +10,7 @@ use CssLint\Token\Token;
 use CssLint\TokenLinter\TokenError;
 use Generator;
 use InvalidArgumentException;
+use Override;
 
 class SelectorTokenLinter implements TokenLinter
 {
@@ -30,6 +31,7 @@ class SelectorTokenLinter implements TokenLinter
      * @param Token $token The token to lint.
      * @return Generator<TokenError> A list of issues found during linting.
      */
+    #[Override]
     public function lint(Token $token): Generator
     {
         if (!$token instanceof SelectorToken) {
@@ -80,6 +82,7 @@ class SelectorTokenLinter implements TokenLinter
      * @param Token $token The token to check.
      * @return bool True if the linter supports the token, false otherwise.
      */
+    #[Override]
     public function supports(Token $token): bool
     {
         return $token instanceof SelectorToken;

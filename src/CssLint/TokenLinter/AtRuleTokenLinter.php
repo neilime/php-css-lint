@@ -10,6 +10,7 @@ use CssLint\Token\AtRuleToken;
 use CssLint\Token\Token;
 use Generator;
 use InvalidArgumentException;
+use Override;
 
 class AtRuleTokenLinter implements TokenLinter
 {
@@ -22,6 +23,7 @@ class AtRuleTokenLinter implements TokenLinter
     {
     }
 
+    #[Override]
     public function supports(Token $token): bool
     {
         return $token instanceof AtRuleToken;
@@ -30,6 +32,7 @@ class AtRuleTokenLinter implements TokenLinter
     /**
      * @param Token $token
      */
+    #[Override]
     public function lint(Token $token): Generator
     {
         if (!$token instanceof AtRuleToken) {

@@ -12,11 +12,13 @@ use CssLint\Token\PropertyToken;
 use InvalidArgumentException;
 use PHPUnit\Framework\MockObject\MockObject;
 use Tests\TestSuite\TestCase;
+use Override;
 
 class SelectorTokenLinterTest extends TestCase
 {
     private SelectorTokenLinter $linter;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

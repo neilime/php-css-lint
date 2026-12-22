@@ -10,6 +10,7 @@ use CssLint\Token\CommentToken;
 use CssLint\Tokenizer\TokenizerContext;
 use CssLint\Tokenizer\TokenizerContextInspector;
 use CssLint\Tokenizer\TokenizerStringInspector;
+use Override;
 
 /**
  * @extends AbstractParser<BlockToken>
@@ -77,6 +78,7 @@ class BlockParser extends AbstractParser
     /**
      * Performs parsing tokenizer current context, check block part
      */
+    #[Override]
     public function parseCurrentContext(TokenizerContext $tokenizerContext): ?BlockToken
     {
         $tokenizerContextInspector = new TokenizerContextInspector($tokenizerContext);
@@ -140,6 +142,7 @@ class BlockParser extends AbstractParser
         return $blockToken;
     }
 
+    #[Override]
     public function getHandledTokenClass(): string
     {
         return BlockToken::class;

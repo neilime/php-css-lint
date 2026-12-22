@@ -12,12 +12,14 @@ use CssLint\Token\BlockToken;
 use CssLint\TokenLinter\AtRuleTokenLinter;
 use InvalidArgumentException;
 use Tests\TestSuite\TestCase;
+use Override;
 
 class AtRuleTokenLinterTest extends TestCase
 {
     private AtRuleTokenLinter $linter;
     private LintConfiguration $configuration;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

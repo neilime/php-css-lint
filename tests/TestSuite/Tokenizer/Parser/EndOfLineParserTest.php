@@ -9,11 +9,13 @@ use CssLint\Token\WhitespaceToken;
 use CssLint\Tokenizer\Parser\EndOfLineParser;
 use CssLint\Tokenizer\TokenizerContext;
 use Tests\TestSuite\TestCase;
+use Override;
 
 class EndOfLineParserTest extends TestCase
 {
     private EndOfLineParser $parser;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

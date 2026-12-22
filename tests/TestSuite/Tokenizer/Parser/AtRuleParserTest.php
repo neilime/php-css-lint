@@ -10,11 +10,13 @@ use CssLint\Token\BlockToken;
 use CssLint\Tokenizer\Parser\AtRuleParser;
 use CssLint\Tokenizer\TokenizerContext;
 use Tests\TestSuite\TestCase;
+use Override;
 
 class AtRuleParserTest extends TestCase
 {
     private AtRuleParser $parser;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

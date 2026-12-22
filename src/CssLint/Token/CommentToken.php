@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace CssLint\Token;
 
 use CssLint\Position;
+use Override;
 
 /**
  * @phpstan-extends AbstractToken<string, string>
@@ -16,6 +17,7 @@ class CommentToken extends AbstractToken
         parent::__construct('comment', $value, $start, $end);
     }
 
+    #[Override]
     public function getValue(): string
     {
         return $this->data;

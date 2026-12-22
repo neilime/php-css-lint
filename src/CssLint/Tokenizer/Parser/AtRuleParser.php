@@ -9,6 +9,7 @@ use CssLint\Token\AtRuleToken;
 use CssLint\Token\Token;
 use CssLint\Tokenizer\TokenizerContext;
 use CssLint\Tokenizer\TokenizerContextInspector;
+use Override;
 
 /**
  * @extends AbstractParser<AtRuleToken>
@@ -31,6 +32,7 @@ class AtRuleParser extends AbstractParser
      * Get the token class that this parser handles
      * @return class-string<AtRuleToken>
      */
+    #[Override]
     public function getHandledTokenClass(): string
     {
         return AtRuleToken::class;
@@ -39,6 +41,7 @@ class AtRuleParser extends AbstractParser
     /**
      * Performs parsing tokenizer current context for at-rules
      */
+    #[Override]
     public function parseCurrentContext(TokenizerContext $tokenizerContext): Token|LintError|null
     {
         $tokenizerContextInspector = new TokenizerContextInspector($tokenizerContext);

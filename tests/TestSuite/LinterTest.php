@@ -10,6 +10,7 @@ use CssLint\LintConfiguration;
 use CssLint\Tokenizer\Tokenizer;
 use InvalidArgumentException;
 use TypeError;
+use Override;
 
 class LinterTest extends TestCase
 {
@@ -25,6 +26,7 @@ class LinterTest extends TestCase
      */
     private $root;
 
+    #[Override]
     protected function setUp(): void
     {
         $this->testFixturesDir =  realpath(__DIR__ . '/../fixtures');

@@ -12,11 +12,13 @@ use CssLint\LintErrorKey;
 use Exception;
 use PHPUnit\Framework\TestCase;
 use CssLint\Position;
+use Override;
 
 class GithubActionsFormatterTest extends TestCase
 {
     private GithubActionsFormatter $formatter;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

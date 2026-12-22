@@ -12,6 +12,7 @@ use CssLint\TokenLinter\TokenError;
 use Generator;
 use InvalidArgumentException;
 use CssLint\Token\AtRuleToken;
+use Override;
 
 class PropertyTokenLinter implements TokenLinter
 {
@@ -33,6 +34,7 @@ class PropertyTokenLinter implements TokenLinter
      * @param Token $token The token to lint.
      * @return Generator<TokenError> A list of issues found during linting.
      */
+    #[Override]
     public function lint(Token $token): Generator
     {
         if (!$token instanceof PropertyToken) {
@@ -53,6 +55,7 @@ class PropertyTokenLinter implements TokenLinter
      * @param Token $token The token to check.
      * @return bool True if the linter supports the token, false otherwise.
      */
+    #[Override]
     public function supports(Token $token): bool
     {
         return $token instanceof PropertyToken && $token->isComplete();

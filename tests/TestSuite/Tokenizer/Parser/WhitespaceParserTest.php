@@ -9,11 +9,13 @@ use CssLint\Token\WhitespaceToken;
 use CssLint\Tokenizer\Parser\WhitespaceParser;
 use CssLint\Tokenizer\TokenizerContext;
 use Tests\TestSuite\TestCase;
+use Override;
 
 class WhitespaceParserTest extends TestCase
 {
     private WhitespaceParser $parser;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();
