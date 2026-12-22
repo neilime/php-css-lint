@@ -1,0 +1,10 @@
+{
+  "threshold": 5,
+  "minTokens": 100,
+  "minLines": 10,
+  "ignore": [
+    "**/vendor/**",
+    "**/tests/fixtures/not_valid.css",
+    "**/tests/fixtures/valid.css"
+  ]
+}

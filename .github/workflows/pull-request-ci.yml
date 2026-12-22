@@ -19,7 +19,9 @@ jobs:
     permissions:
       actions: read
       contents: read
+      packages: read
       pull-requests: write
       code-quality: write
       id-token: write
       security-events: write
+      statuses: write

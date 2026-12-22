@@ -2,13 +2,7 @@
   "name": "neilime/php-css-lint",
   "type": "library",
   "description": "Powerful & memory efficient CSS linter for PHP",
-  "keywords": [
-    "CSS",
-    "lint",
-    "linter",
-    "syntax",
-    "validation"
-  ],
+  "keywords": ["CSS", "lint", "linter", "syntax", "validation"],
   "homepage": "https://neilime.github.io/php-css-lint/",
   "license": "MIT",
   "minimum-stability": "stable",
@@ -51,9 +45,7 @@
       "Tests\\TestSuite\\": "tests/TestSuite"
     }
   },
-  "bin": [
-    "scripts/php-css-lint"
-  ],
+  "bin": ["scripts/php-css-lint"],
   "scripts": {
     "test": "phpunit --colors --configuration tests/phpunit.xml",
     "php-cs-fixer": "@php-cs-fixer:fix --dry-run",

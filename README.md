@@ -1,15 +1,17 @@
+# PHP CSS Lint
+
 <p align="center">
-  <a href="https://github.com/neilime/easy-win-setup" target="_blank"><img src="https://repository-images.githubusercontent.com/79255687/759bde80-eaaa-11e9-8919-6a8ad3b4a34d" width="600"></a>
+  <a href="https://github.com/neilime/php-css-lint" target="_blank"><img src="https://repository-images.githubusercontent.com/79255687/759bde80-eaaa-11e9-8919-6a8ad3b4a34d" alt="PHP CSS Lint" width="600"></a>
 </p>
 
-[![Continuous integration](https://github.com/neilime/php-css-lint/workflows/Continuous%20integration/badge.svg)](https://github.com/neilime/php-css-lint/actions?query=workflow%3A%22Continuous+integration%22)
+[![Main CI](https://github.com/neilime/php-css-lint/actions/workflows/main-ci.yml/badge.svg)](https://github.com/neilime/php-css-lint/actions/workflows/main-ci.yml)
 [![codecov](https://codecov.io/gh/neilime/php-css-lint/branch/main/graph/badge.svg?token=eMuwgNub7Z)](https://codecov.io/gh/neilime/php-css-lint)
 [![Latest Stable Version](https://poser.pugx.org/neilime/php-css-lint/v/stable)](https://packagist.org/packages/neilime/php-css-lint)
 [![Total Downloads](https://poser.pugx.org/neilime/php-css-lint/downloads)](https://packagist.org/packages/neilime/php-css-lint)
 [![License](https://poser.pugx.org/neilime/php-css-lint/license)](https://packagist.org/packages/neilime/php-css-lint)
 [![Sponsor](https://img.shields.io/badge/%E2%9D%A4-Sponsor-ff69b4)](https://github.com/sponsors/neilime)
 
-📢 **Php CSS Lint** is a php script that lint css files and strings.
+PHP CSS Lint checks CSS files and strings from the command line or from PHP.
 It supports [W3C](https://www.w3.org/Style/CSS/) and [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS) CSS specifications.
 
 ```txt
@@ -30,15 +32,15 @@ It supports [W3C](https://www.w3.org/Style/CSS/) and [MDN](https://developer.moz
  => Failure: CSS file "/path/to/css/file.css" is invalid CSS.
 ```
 
-# Helping Project
+## Support
 
-❤️ If this project helps you reduce time to develop and/or you want to help the maintainer of this project. You can [sponsor](https://github.com/sponsors/neilime) him. Thank you !
+[Sponsor development](https://github.com/sponsors/neilime).
 
-# Contributing
+## Contributing
 
-👍 If you wish to contribute to this project, please read the [CONTRIBUTING.md](CONTRIBUTING.md) file. Note: If you want to contribute don't hesitate, I'll review any PR.
+See the [contribution guide](CONTRIBUTING.md).
 
-# Documentation
+## Documentation
 
 1. [Installation](./docs/installation.md)
 2. [Usage](./docs/usage.md)

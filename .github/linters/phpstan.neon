@@ -1,0 +1,5 @@
+# Check source, tests and tool configuration alongside the max-level source check in PHP CI.
+parameters:
+    level: 1
+    bootstrapFiles:
+        - ../../tools/vendor/autoload.php

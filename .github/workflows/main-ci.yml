@@ -1,6 +1,7 @@
 name: Main - Continuous Integration
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -18,12 +19,15 @@ jobs:
     permissions:
       actions: read
       contents: read
+      packages: read
       pull-requests: write
       code-quality: write
       id-token: write
       security-events: write
+      statuses: write
 
   docs-publish:
+    if: github.ref_name == github.event.repository.default_branch
     name: Publish documentation
     needs: ci
     runs-on: ubuntu-latest

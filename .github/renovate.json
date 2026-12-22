@@ -1,0 +1,21 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "customManagers:dockerfileVersions"],
+  "enabledManagers": ["dockerfile", "custom.regex"],
+  "semanticCommits": "enabled",
+  "separateMinorPatch": true,
+  "packageRules": [
+    {
+      "matchDatasources": ["docker", "github-tags"],
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "matchDatasources": ["deb"],
+      "registryUrls": [
+        "https://deb.debian.org/debian?suite=trixie&components=main&binaryArch=amd64",
+        "https://deb.debian.org/debian-security?suite=trixie-security&components=main&binaryArch=amd64"
+      ],
+      "groupName": "Debian packages"
+    }
+  ]
+}

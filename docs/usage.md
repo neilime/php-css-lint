@@ -10,9 +10,9 @@ In a terminal, execute:
 php vendor/bin/php-css-lint
 ```
 
-Result:
+Output
 
-```
+```text
 ===========================================================
 
   ____  _              ____ ____ ____    _     _       _
@@ -89,9 +89,9 @@ In a terminal, execute:
 php vendor/bin/php-css-lint "/path/to/not_valid_file.css"
 ```
 
-Result:
+Output
 
-```
+```text
 # Lint CSS file "/path/to/not_valid_file.css"...
  => CSS file "/path/to/not_valid_file" is not valid:
 
@@ -109,9 +109,9 @@ In a terminal, execute:
 php vendor/bin/php-css-lint "/path/to/*.css"
 ```
 
-Result:
+Output
 
-```
+```text
 # Lint CSS file "/path/to/not_valid_file.css"...
  => CSS file "/path/to/not_valid_file" is not valid:
 
@@ -122,7 +122,7 @@ Result:
  => CSS file "/path/to/valid_file" is valid
 ```
 
-### Lint a css string
+### Lint a CSS string
 
 In a terminal, execute:
 
@@ -130,9 +130,9 @@ In a terminal, execute:
 php vendor/bin/php-css-lint ".test { color: red; fail }"
 ```
 
-Result:
+Output
 
-```
+```text
 # Lint CSS string...
  => CSS string is not valid:
 
@@ -140,17 +140,15 @@ Result:
     - Unterminated "property name" (line: 1, char: 26)
 ```
 
-## Customize linter properties
+### Configure indentation on the command line
 
-### Allowed indentation chars
-
-By default indentation must be spaces, you can change it to accept another chars (tabulation by example)
+The default indentation uses spaces. To allow tabs, set the allowed indentation characters.
 
 ```sh
 php vendor/bin/php-css-lint --options='{"allowedIndentationChars": ["\t"]}' ".test { color: red; }"
 ```
 
-## In a php script
+## In a PHP script
 
 ### Composer autoloading
 
@@ -160,11 +158,11 @@ if (!file_exists($sComposerAutoloadPath = __DIR__ . '/vendor/autoload.php')) {
     throw new \RuntimeException('Composer autoload file "' . $sComposerAutoloadPath . '" does not exist');
 }
 if (false === (include $sComposerAutoloadPath)) {
-    throw new \RuntimeException('An error occured while including composer autoload file "' . $sComposerAutoloadPath . '"');
+    throw new \RuntimeException('An error occurred while including composer autoload file "' . $sComposerAutoloadPath . '"');
 }
 ```
 
-### Initialize Css Linter
+### Initialize the CSS linter
 
 Linter is returning a [`Generator`](https://www.php.net/manual/en/class.generator.php) object for performance reasons, so you can iterate over it to get errors.
 It is recommended to use a `foreach` loop to iterate over the errors. If no errors are found, the generator will be empty, and the CSS is valid.
@@ -220,11 +218,9 @@ if (!$hasError) {
 }
 ```
 
-## Customize linter properties
+### Configure indentation in PHP
 
-### Allowed indentation chars
-
-By default indentation must be spaces, you can change it to accept another chars (tabulation by example)
+The default indentation uses spaces. To allow tabs, set the allowed indentation characters.
 
 ```php
 $cssLinter = new \CssLint\Linter();
