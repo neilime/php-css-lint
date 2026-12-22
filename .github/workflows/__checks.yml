@@ -11,8 +11,7 @@ on:
 permissions: {}
 jobs:
   php:
-    # TODO: Use a release containing https://github.com/hoverkraft-tech/ci-github-php/pull/34.
-    uses: hoverkraft-tech/ci-github-php/.github/workflows/continuous-integration.yml@4dec1005e6e0912e99c48463516f812916fcbd75 # PR #34 (unreleased)
+    uses: hoverkraft-tech/ci-github-php/.github/workflows/continuous-integration.yml@db7b1b090b700e304dd243a33f76c5477241920b # 4.0.0
     permissions:
       actions: read
       contents: read
@@ -33,17 +32,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: hoverkraft-tech/ci-github-php/actions/setup-php@4dec1005e6e0912e99c48463516f812916fcbd75 # PR #34 (unreleased)
+      - uses: hoverkraft-tech/ci-github-php/actions/setup-php@db7b1b090b700e304dd243a33f76c5477241920b # 4.0.0
         with:
           # PHP CS Fixer supports syntax through 8.5; analysis, tests and packaging use the newest discovered PHP.
           # https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/blob/v3.95.32/src/ConfigInterface.php
           php-version: "8.5"
           coverage: none
           ignore-plugins: false
-      - uses: hoverkraft-tech/ci-github-php/actions/lint@4dec1005e6e0912e99c48463516f812916fcbd75 # PR #34 (unreleased)
+      - uses: hoverkraft-tech/ci-github-php/actions/lint@db7b1b090b700e304dd243a33f76c5477241920b # 4.0.0
         with:
           command: lint:format
   documentation:
-    uses: hoverkraft-tech/ci-github-php/.github/workflows/documentation.yml@4dec1005e6e0912e99c48463516f812916fcbd75 # PR #34 (unreleased)
+    uses: hoverkraft-tech/ci-github-php/.github/workflows/documentation.yml@db7b1b090b700e304dd243a33f76c5477241920b # 4.0.0
     permissions:
       contents: read
