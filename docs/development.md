@@ -2,14 +2,9 @@
 
 ## Setup
 
-Local builds select the highest stable PHP release allowed by `composer.json` using the
-shared Hoverkraft resolver. Docker is the only runtime required on the host. The
-resolver revision comes from the existing `ci-github-php` workflow pins, so dependency
-updates also apply to local builds. A checkout with consistent workflow pins is required
-for automatic selection. Override the selection with `make PHP_VERSION=8.2 setup`; use
-the same override for later commands. Without an override, commands use the local `dev`
-image created by setup. Rebuild it to pick up newly available compatible releases. CI
-automatically tests every compatible stable minor.
+Docker and Make are the only local prerequisites. The PHP image, lint job and
+CSS reference generator read the default PHP version from `.php-version`.
+Keep this version within [PHP CS Fixer's supported range](https://github.com/PHP-CS-Fixer/PHP-CS-Fixer).
 
 ```sh
 make setup
@@ -21,51 +16,48 @@ make setup
 make test
 ```
 
-## Fix code linting
+The CLI tests download the sample stylesheets when a fixture is missing. The first
+run needs internet access. Run `php scripts/css-popular-downloader` inside
+`make shell` to refresh the files.
 
-PHP CS Fixer currently supports syntax through PHP 8.5. The formatting targets
-build and use a separate PHP 8.5 image. Rector, PHPStan and tests use the selected
-project runtime, including PHP 8.6. No compatibility checks are disabled.
-
-```sh
-make lint-fix
-```
-
-## Running CI scripts
+To test a different supported runtime, pass the same override to both commands.
 
 ```sh
-make ci
+make PHP_VERSION=8.2 setup
+make PHP_VERSION=8.2 test
 ```
 
-Run `make test-ci` to refresh fixtures and write `junit.xml` and `clover.xml` in
-the project root. In GitHub Actions, the PHP test action sets `CI_REPORTS_DIR`
-for each runtime and enables `CI_TEST_COVERAGE` only on the newest one.
+## Checking code
 
-PHPStan and PHP CS Fixer write Checkstyle reports in their respective lint jobs.
-Rector reports findings in the analysis log. The shared CI workflow publishes
-one report for the matrix and sends coverage to Codecov. The separate
-`CI complete` job requires all checks and report publication to succeed.
+`make lint` checks the source without changing it. Run `make lint-fix` to apply
+PHP CS Fixer and Rector changes locally.
+
+## Continuous integration
+
+The shared PHP lint action runs PHP CS Fixer and Rector in dry-run mode and
+checks the source with PHPStan. The PHP workflow discovers the supported PHP
+minors from `composer.json`. It runs `composer test` on each version, adds JUnit
+reporting and collects Cobertura coverage on the newest version only.
+
+The shared reporting workflow publishes the combined results and sends coverage
+to Codecov once. The `CI complete` job requires all checks and reporting to pass.
 
 ## CSS reference data
 
-Regenerate the checked-in CSS references from W3C and MDN data with:
+Run this command to regenerate the checked-in CSS references from W3C and MDN data.
 
 ```sh
 make generate-css-referentials
 ```
 
 The scheduled `Update CSS Referential` workflow runs every Sunday and can also be
-started manually from `main`. It uses PHP 8.5 for the formatter, regenerates the
-references, runs `composer ci`,
-then uses the shared `create-and-merge-pull-request` action to commit only
-`src/CssLint/Referential` and merge the update. A validation failure prevents the
-PR update and merge. Concurrent updates are serialized.
+started manually from `main`. It regenerates and formats the reference files,
+then runs the shared PHP lint and test actions. After both pass, the
+`create-and-merge-pull-request` action commits only `src/CssLint/Referential`
+and merges the update. Concurrent updates run one at a time.
 
-Validation runs before the shared action: PR workflows created with
-`GITHUB_TOKEN` require approval. The action checks that the PR head has not changed
-after creation. This workflow sets `bypass-branch-protection: "false"` to respect
-active branch rules without requesting an administrator bypass. This process does
-not require GitHub's optional auto-merge setting.
+The action checks that the PR head has not changed since creation and respects
+branch protection. It does not require GitHub's optional auto-merge setting.
 
 MDN property aliases are included when at least one browser reports support without a removal version. Aliases retain their own classification when available; otherwise, they enter the non-standard compatibility list. Property value aliases are not imported as property names.
 
