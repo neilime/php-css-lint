@@ -1,0 +1,13 @@
+{
+  "files": {
+    "includes": [
+      "**",
+      "!!**/vendor",
+      "!!tests/fixtures/not_valid.css",
+      "!!tests/fixtures/valid.css"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space"
+  }
+}

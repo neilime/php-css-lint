@@ -1,35 +1,24 @@
 ---
 name: Bug report
-about: Create a report to help us improve
-
+about: Report a problem with the linter or CLI
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+# Bug report
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+## Steps to reproduce
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+Include a minimal CSS sample, the command or PHP code you ran and any custom options.
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+## Expected result
 
-**Desktop (please complete the following information):**
- - OS: [e.g. iOS]
- - Browser [e.g. chrome, safari]
- - Version [e.g. 22]
+Describe what you expected.
 
-**Smartphone (please complete the following information):**
- - Device: [e.g. iPhone6]
- - OS: [e.g. iOS8.1]
- - Browser [e.g. stock browser, safari]
- - Version [e.g. 22]
+## Actual result
 
-**Additional context**
-Add any other context about the problem here.
+Paste the output, including error messages and the exit code if available.
+
+## Environment
+
+- PHP CSS Lint version
+- PHP version
+- Operating system

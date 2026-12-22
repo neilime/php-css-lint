@@ -10,6 +10,16 @@ on:
         value: ${{ jobs.documentation.outputs.artifact-id }}
 permissions: {}
 jobs:
+  lint:
+    name: Repository quality
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/linter.yml@8236de65f1b3ceab260e7f5fd6bcab99c25940f0 # 8.0.2
+    permissions:
+      actions: read
+      contents: read
+      packages: read
+      security-events: write
+      statuses: write
+
   php:
     # FIXME: Pin the release that includes https://github.com/hoverkraft-tech/ci-github-php/pull/58
     uses: hoverkraft-tech/ci-github-php/.github/workflows/continuous-integration.yml@ba2b0b7d6103adc78552d213caa6b4b922648a19 # PR #58
@@ -21,8 +31,9 @@ jobs:
       test: '{"cache":".cache"}'
       package: |
         {
-          "tests": "php-css-lint '.example { color: red; }'\nif php-css-lint '.example { unknown-property: invalid; }'; then\n  echo 'Invalid CSS unexpectedly passed validation.' >&2\n  exit 1\nfi"
+          "tests": "php \"$GITHUB_WORKSPACE/tests/check-package.php\""
         }
+
   documentation:
     uses: hoverkraft-tech/ci-github-php/.github/workflows/documentation.yml@db7b1b090b700e304dd243a33f76c5477241920b # 4.0.0
     permissions:

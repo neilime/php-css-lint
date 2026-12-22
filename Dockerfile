@@ -1,38 +1,40 @@
-ARG VERSION=cli
+ARG PHP_TAG=cli-trixie
 
-FROM php:${VERSION}
+FROM php:${PHP_TAG}
 
-# FIXME: Use a released PCOV package once https://github.com/krakjoe/pcov/issues/138 is resolved.
-# This immutable source includes the merged PHP 8.6 fix: https://github.com/krakjoe/pcov/pull/134.
-ADD --checksum=sha256:b5a38c69d062f31eb5774c89f1fb403f61e9ae3d979eb859f76aa8156ef0a32d \
-    https://codeload.github.com/krakjoe/pcov/tar.gz/c96a5742073e1c42e1d519f5b64bcfce28b1c644 /usr/src/pcov.tar.gz
+# FIXME: Use the next PCOV release with PHP 8.6 support.
+# https://github.com/krakjoe/pcov/issues/138
+ARG PCOV_COMMIT=c96a5742073e1c42e1d519f5b64bcfce28b1c644
+ARG PCOV_SHA256=b5a38c69d062f31eb5774c89f1fb403f61e9ae3d979eb859f76aa8156ef0a32d
 
-# PHP 8.6 images omit PECL and mbstring; build the coverage extension with PHP's native tools.
-RUN set -eux; \
-    export DEBIAN_FRONTEND=noninteractive; \
-    apt-get update; \
-    apt-get install -y --no-install-recommends unzip libonig-dev; \
+WORKDIR /usr/src/pcov
+
+# PHP 8.6 images no longer include PECL or mbstring.
+RUN --mount=type=cache,target=/var/cache/apt \
+    apt-get update -q && \
+    apt-get install -yq --no-install-recommends \
+        git=1:2.47.3-0+deb13u1 \
+        libonig-dev=6.9.9-1+b1 \
+        unzip=6.0-29+deb13u1 && \
+    rm -rf /var/lib/apt/lists/* && \
     if ! php -r 'exit(extension_loaded("mbstring") ? 0 : 1);'; then \
         docker-php-ext-install mbstring; \
-    fi; \
-    mkdir /usr/src/pcov; \
-    tar -xzf /usr/src/pcov.tar.gz --strip-components=1 -C /usr/src/pcov; \
-    cd /usr/src/pcov; \
-    phpize; \
-    ./configure --enable-pcov; \
-    make -j"$(nproc)"; \
-    make install; \
-    docker-php-ext-enable pcov; \
-    cd /; \
-    rm -rf /usr/src/pcov /usr/src/pcov.tar.gz /var/lib/apt/lists/*
+    fi && \
+    curl -fsSL "https://codeload.github.com/krakjoe/pcov/tar.gz/${PCOV_COMMIT}" -o pcov.tar.gz && \
+    echo "${PCOV_SHA256}  pcov.tar.gz" > pcov.sha256 && sha256sum --check pcov.sha256 && \
+    tar -xzf pcov.tar.gz --strip-components=1 && \
+    phpize && ./configure --enable-pcov && make -j4 && make install && \
+    docker-php-ext-enable pcov && \
+    rm -rf /usr/src/pcov
 
-RUN echo 'memory_limit=512M' >> /usr/local/etc/php/conf.d/docker-php-memlimit.ini;
+RUN echo 'memory_limit=512M' > /usr/local/etc/php/conf.d/docker-php-memlimit.ini
 
-COPY --from=composer:latest /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:2.11.4 /usr/bin/composer /usr/local/bin/composer
 
-# Configure www-data user
 ARG UID=1000
 ARG GID=1000
-RUN usermod --uid $UID www-data && groupmod --gid $GID www-data && chown www-data:www-data /var/www
-USER www-data
+RUN usermod --uid "$UID" www-data && groupmod --gid "$GID" www-data && chown www-data:www-data /var/www
+USER ${UID}:${GID}
 WORKDIR /var/www/html
+
+HEALTHCHECK CMD ["php", "-r", "exit(extension_loaded('mbstring') && extension_loaded('pcov') ? 0 : 1);"]

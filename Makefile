@@ -1,65 +1,57 @@
-PHP_VERSION ?= $(shell cat .php-version)
-PROJECT_NAME=$(shell basename $(CURDIR))
-UID=$(shell id -u)
-GID=$(shell id -g)
-IMAGE=${PROJECT_NAME}:$(PHP_VERSION)
+PROJECT_NAME ?= $(notdir $(CURDIR))
+PHP_VERSION ?= $(if $(wildcard .php-version),$(shell cat .php-version))
+IMAGE := $(PROJECT_NAME):$(or $(PHP_VERSION),dev)
+RUN = docker run --rm --volume "$(CURDIR):/var/www/html"
+COMPOSER = $(RUN) "$(IMAGE)" composer
 
-.PHONY: help
+.PHONY: help setup build-php install shell test lint ci
 
-help:
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
+help: ## List available commands
+	@awk -F ':.*## ' '/^[a-z-]+:.*## / {printf "  %-26s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-setup: build-php install ## Initialize project
+setup: build-php ## Build the development image and install dependencies
+	@$(MAKE) --no-print-directory install
 
-build-php: ## Build the PHP image for .php-version or the PHP_VERSION override
-	DOCKER_BUILDKIT=1 docker build -t "${IMAGE}" --build-arg "VERSION=$(PHP_VERSION)-cli" --build-arg "UID=${UID}" --build-arg "GID=${GID}" .
+build-php: ## Select PHP from PHP_VERSION, .php-version or Composer
+	@set -eu; version="$(PHP_VERSION)"; \
+	if [ -z "$$version" ]; then \
+		ref=$$(sed -nE 's|^ +uses: hoverkraft-tech/ci-github-php/\.github/workflows/continuous-integration\.yml@([0-9a-f]{40}).*|\1|p' .github/workflows/__checks.yml); \
+		[ "$${#ref}" -eq 40 ] || { echo "Expected a single pinned PHP CI workflow" >&2; exit 1; }; \
+		resolver=$$(docker build --quiet "https://github.com/hoverkraft-tech/ci-github-php.git#$$ref:actions/get-php-versions"); \
+		version=$$(docker run --rm --user "$$(id -u):$$(id -g)" --volume "$(CURDIR)/composer.json:/project/composer.json:ro" "$$resolver"); \
+	fi; \
+	echo "Building $(IMAGE) with PHP $$version"; \
+	docker build --tag "$(IMAGE)" --build-arg "PHP_TAG=$$version-cli-trixie" \
+		--build-arg "UID=$$(id -u)" --build-arg "GID=$$(id -g)" .
 
-install: ## Install PHP dependencies for given PHP version
-	rm -f composer.lock
-	@$(call run-php,composer install --no-progress --prefer-dist --optimize-autoloader)
-	rm -f tools/composer.lock
-	@$(call run-php,composer --working-dir=tools install --no-progress --prefer-dist --optimize-autoloader)
+install: ## Resolve dependencies for the selected PHP version
+	@$(COMPOSER) update --prefer-dist --no-progress --no-interaction
+	@$(COMPOSER) --working-dir=tools update --prefer-dist --no-progress --no-interaction
+	@$(COMPOSER) check-platform-reqs
 
-shell: ## Execute shell in given PHP version container
-	@$(call run-php,bash)
+shell: ## Open a shell in the development image
+	@$(RUN) -it "$(IMAGE)" bash
 
-test: ## Execute tests for given PHP version
-	@$(call run-php,composer test -- $(filter-out $@,$(MAKECMDGOALS)))
+test: ## Run PHPUnit (ARGS='--filter ...' selects tests)
+	@$(COMPOSER) test -- $(ARGS)
 
-lint: ## Execute lint for given PHP version
-	$(MAKE) php-cs-fixer $(filter-out $@,$(MAKECMDGOALS))
-	$(MAKE) rector $(filter-out $@,$(MAKECMDGOALS))
-	$(MAKE) phpstan $(filter-out $@,$(MAKECMDGOALS))
+ci: lint test ## Run the local PHP checks
 
-lint-fix: ## Execute lint fixing for given PHP version
-	$(MAKE) php-cs-fixer-fix $(filter-out $@,$(MAKECMDGOALS))
-	$(MAKE) rector-fix $(filter-out $@,$(MAKECMDGOALS))
+.PHONY: lint-fix php-cs-fixer rector phpstan php-cs-fixer-fix rector-fix
 
-php-cs-fixer: ## Execute php-cs-fixer
-	@$(call run-php,composer php-cs-fixer -- $(filter-out $@,$(MAKECMDGOALS)))
+lint: php-cs-fixer rector phpstan ## Check code style, refactoring rules and types
 
-php-cs-fixer-fix: ## Execute php-cs-fixer fixing
-	@$(call run-php,composer php-cs-fixer:fix -- $(filter-out $@,$(MAKECMDGOALS)))
+php-cs-fixer rector phpstan:
+	@$(COMPOSER) $@ -- $(ARGS)
 
-rector: ## Execute rector for given PHP version
-	@$(call run-php,composer rector -- $(filter-out $@,$(MAKECMDGOALS)))
+lint-fix: ## Apply PHP CS Fixer and Rector changes
+	@$(COMPOSER) php-cs-fixer:fix -- $(ARGS)
+	@$(COMPOSER) rector:fix -- $(ARGS)
 
-rector-fix: ## Execute rector fixing for given PHP version
-	@$(call run-php,composer rector:fix -- $(filter-out $@,$(MAKECMDGOALS)))
+php-cs-fixer-fix rector-fix:
+	@$(COMPOSER) $(patsubst %-fix,%:fix,$@) -- $(ARGS)
 
-phpstan: ## Execute PHPStan for given PHP version
-	@$(call run-php,composer phpstan -- $(filter-out $@,$(MAKECMDGOALS)))
+.PHONY: generate-css-referentials
 
-generate-css-referentials: ## Generate and format referentials
-	@$(call run-php,composer generate-css-referentials -- $(filter-out $@,$(MAKECMDGOALS)))
-
-## Run PHP for given version
-define run-php
-	@docker run -it --rm --volume "$(CURDIR):$(CURDIR)" --workdir "$(CURDIR)" "${IMAGE}" $(1)
-endef
-
-#############################
-# Argument fix workaround
-#############################
-%:
-	@:
+generate-css-referentials: ## Regenerate and format the CSS references
+	@$(COMPOSER) $@ -- $(ARGS)

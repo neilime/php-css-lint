@@ -2,30 +2,35 @@
 
 ## Setup
 
-Docker and Make are the only local prerequisites. The PHP image, lint job and
-CSS reference generator read the default PHP version from `.php-version`.
-Keep this version within [PHP CS Fixer's supported range](https://github.com/PHP-CS-Fixer/PHP-CS-Fixer).
+Use Docker and Make, or reopen the repository in a Dev Container. The Dev
+Container runs `make setup` automatically. On the host, start with the same
+command. It builds the PHP image and resolves the local Composer dependencies.
 
 ```sh
 make setup
-```
-
-## Running tests
-
-```sh
+make lint
 make test
 ```
 
-The CLI tests download the sample stylesheets when a fixture is missing. The first
-run needs internet access. Run `php scripts/css-popular-downloader` inside
-`make shell` to refresh the files.
+`make ci` runs lint and tests together after setup. Run `make help` to list
+project commands and `make shell` to open a terminal in the PHP image.
+Pass PHPUnit arguments with `make test ARGS='--coverage-text'`.
 
-To test a different supported runtime, pass the same override to both commands.
+The local image, PHP lint job and CSS reference generator read `.php-version`
+because PHP CS Fixer does not support every PHP minor tested by the library.
+Without that file, setup uses the Composer constraint and the resolver pinned
+by the PHP CI workflow.
+
+For a specific runtime, use the same override during setup and testing.
 
 ```sh
 make PHP_VERSION=8.2 setup
 make PHP_VERSION=8.2 test
 ```
+
+The CLI tests download the sample style sheets when a fixture is missing. The first
+run needs internet access. Run `php scripts/css-popular-downloader` inside
+`make shell` to refresh the files.
 
 ## Checking code
 
@@ -34,6 +39,11 @@ PHP CS Fixer and Rector changes locally.
 
 ## Continuous integration
 
+Super-Linter checks changed files on pull requests and the full repository on
+other events. The repository checks also verify action pins and run CodeQL on
+GitHub Actions. The two CSS samples are inputs to the CLI tests. Keep their
+contents intact.
+
 The shared PHP lint action runs PHP CS Fixer and Rector in dry-run mode and
 checks the source with PHPStan. The PHP workflow discovers the supported PHP
 minors from `composer.json`. It runs `composer test` on each version, adds JUnit
@@ -41,6 +51,10 @@ reporting and collects Cobertura coverage on the newest version only.
 
 The shared reporting workflow publishes the combined results and sends coverage
 to Codecov once. The `CI complete` job requires all checks and reporting to pass.
+
+Release validation runs the same checks before publishing a version tag and
+GitHub release. Dependabot tracks Composer dependencies, GitHub Actions and
+Dev Container features. Renovate tracks the Dockerfile and Debian packages.
 
 ## CSS reference data
 
