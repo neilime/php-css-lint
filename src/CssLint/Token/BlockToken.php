@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace CssLint\Token;
 
 use CssLint\Position;
+use Override;
 
 /**
  * @phpstan-extends AbstractToken<Token[], Token[]>
@@ -48,6 +49,7 @@ class BlockToken extends AbstractToken
         $this->data = $tokens;
     }
 
+    #[Override]
     public function getValue(): array
     {
         return $this->data;

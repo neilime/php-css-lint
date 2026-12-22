@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace CssLint;
 
 use JsonSerializable;
+use Override;
 
 /**
  * @phpstan-type SerializedPosition array{ line: int<1, max>, column: int<1, max> }
@@ -40,6 +41,7 @@ class Position implements JsonSerializable
     /**
      * @return SerializedPosition
      */
+    #[Override]
     public function jsonSerialize(): array
     {
         return [

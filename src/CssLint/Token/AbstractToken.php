@@ -7,6 +7,7 @@ namespace CssLint\Token;
 use CssLint\Position;
 use CssLint\Tokenizer\TokenizerContext;
 use JsonSerializable;
+use Override;
 
 /**
  * @phpstan-import-type SerializedPosition from Position
@@ -37,6 +38,7 @@ abstract class AbstractToken implements Token
     ) {
     }
 
+    #[Override]
     public function getType(): string
     {
         return $this->type;
@@ -45,13 +47,16 @@ abstract class AbstractToken implements Token
     /**
      * @return TValue
      */
+    #[Override]
     abstract public function getValue(): mixed;
 
+    #[Override]
     public function getStart(): Position
     {
         return $this->start;
     }
 
+    #[Override]
     public function getEnd(): ?Position
     {
         return $this->end;
@@ -60,6 +65,7 @@ abstract class AbstractToken implements Token
     /**
      * @return self<TData, TValue>
      */
+    #[Override]
     public function setEnd(Position $end): self
     {
         $this->end = $end;
@@ -71,6 +77,7 @@ abstract class AbstractToken implements Token
      *
      * @return SerializedToken
      */
+    #[Override]
     public function jsonSerialize(): array
     {
         $value = $this->data;
@@ -91,6 +98,7 @@ abstract class AbstractToken implements Token
         ];
     }
 
+    #[Override]
     public function isComplete(): bool
     {
         return $this->end !== null;
@@ -99,17 +107,20 @@ abstract class AbstractToken implements Token
     /**
      * @return self<TData, TValue>
      */
+    #[Override]
     public function setParent(?BlockToken $parent): self
     {
         $this->parent = $parent;
         return $this;
     }
 
+    #[Override]
     public function getParent(): ?BlockToken
     {
         return $this->parent;
     }
 
+    #[Override]
     public function getPreviousToken(): ?Token
     {
         return $this->previousToken;
@@ -118,12 +129,14 @@ abstract class AbstractToken implements Token
     /**
      * @return self<TData, TValue>
      */
+    #[Override]
     public function setPreviousToken(?Token $previousToken): self
     {
         $this->previousToken = $previousToken;
         return $this;
     }
 
+    #[Override]
     public static function calculateStartPosition(TokenizerContext $tokenizerContext): Position
     {
         $currentPosition = $tokenizerContext->getCurrentPosition();
@@ -139,6 +152,7 @@ abstract class AbstractToken implements Token
         );
     }
 
+    #[Override]
     public static function calculateEndPosition(TokenizerContext $tokenizerContext, ?Token $token = null): Position
     {
         $currentPosition = $tokenizerContext->getCurrentPosition();

@@ -6,6 +6,7 @@ namespace CssLint\Token;
 
 use CssLint\Position;
 use CssLint\Tokenizer\TokenizerContext;
+use Override;
 
 /**
  * @phpstan-extends AbstractToken<string, string>
@@ -17,11 +18,13 @@ class SelectorToken extends AbstractToken implements TokenBoundary
         parent::__construct('selector', $value, $start, $end);
     }
 
+    #[Override]
     public function canTransitionTo(string $tokenClass, TokenizerContext $tokenizerContext): bool
     {
         return $tokenClass === BlockToken::class;
     }
 
+    #[Override]
     public function getValue(): string
     {
         return $this->data;

@@ -8,11 +8,13 @@ use CssLint\Position;
 use CssLint\Tokenizer\TokenizerContext;
 use PHPUnit\Framework\TestCase;
 use CssLint\Token\Token;
+use Override;
 
 class TokenizerContextTest extends TestCase
 {
     private TokenizerContext $context;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

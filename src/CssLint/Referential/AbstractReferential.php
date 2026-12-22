@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace CssLint\Referential;
 
+use Override;
+
 /**
  * @phpstan-import-type ReferentialData from Referential
  */
@@ -19,6 +21,7 @@ abstract class AbstractReferential implements Referential
      *
      * @return ReferentialData
      */
+    #[Override]
     public static function getReferential(): array
     {
         return static::$referential;

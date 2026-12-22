@@ -6,6 +6,7 @@ namespace CssLint\Output\Formatter;
 
 use CssLint\LintError;
 use Throwable;
+use Override;
 
 /**
  * Formatter for GitHub Actions annotations.
@@ -20,16 +21,19 @@ use Throwable;
  */
 class GithubActionsFormatter implements FormatterInterface
 {
+    #[Override]
     public function getName(): string
     {
         return 'github-actions';
     }
 
+    #[Override]
     public function startLinting(string $source): string
     {
         return "::group::Lint {$source}" . PHP_EOL;
     }
 
+    #[Override]
     public function printFatalError(?string $source, mixed $error): string
     {
         $message = $error instanceof Throwable ? $error->getMessage() : (string) $error;
@@ -42,6 +46,7 @@ class GithubActionsFormatter implements FormatterInterface
         return $this->printAnnotation(AnnotationType::ERROR, $message, $annotationProperties);
     }
 
+    #[Override]
     public function printLintError(string $source, LintError $lintError): string
     {
         $key = $lintError->getKey();
@@ -61,6 +66,7 @@ class GithubActionsFormatter implements FormatterInterface
         );
     }
 
+    #[Override]
     public function endLinting(string $source, bool $isValid): string
     {
         $content = '';

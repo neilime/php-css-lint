@@ -10,11 +10,13 @@ use CssLint\Token\BlockToken;
 use CssLint\Tokenizer\Parser\PropertyParser;
 use CssLint\Tokenizer\TokenizerContext;
 use Tests\TestSuite\TestCase;
+use Override;
 
 class PropertyParserTest extends TestCase
 {
     private PropertyParser $parser;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

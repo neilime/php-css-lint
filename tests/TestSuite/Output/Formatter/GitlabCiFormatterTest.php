@@ -10,11 +10,13 @@ use CssLint\Position;
 use CssLint\LintError;
 use CssLint\LintErrorKey;
 use Exception;
+use Override;
 
 class GitlabCiFormatterTest extends TestCase
 {
     private GitlabCiFormatter $formatter;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

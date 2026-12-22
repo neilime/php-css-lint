@@ -4,6 +4,7 @@ namespace Tests\TestSuite\Tokenizer;
 
 use CssLint\Tokenizer\Tokenizer;
 use PHPUnit\Framework\TestCase;
+use Override;
 
 class TokenizerTest extends TestCase
 {
@@ -12,6 +13,7 @@ class TokenizerTest extends TestCase
      */
     protected $tokenizer;
 
+    #[Override]
     protected function setUp(): void
     {
         $this->tokenizer = new Tokenizer();

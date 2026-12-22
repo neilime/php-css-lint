@@ -11,12 +11,14 @@ use CssLint\Token\WhitespaceToken;
 use CssLint\TokenLinter\IndentationTokenLinter;
 use InvalidArgumentException;
 use Tests\TestSuite\TestCase;
+use Override;
 
 class IndentationTokenLinterTest extends TestCase
 {
     private IndentationTokenLinter $linter;
     private LintConfiguration $configuration;
 
+    #[Override]
     protected function setUp(): void
     {
         $this->configuration = new LintConfiguration();

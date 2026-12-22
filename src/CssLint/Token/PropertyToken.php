@@ -8,6 +8,7 @@ use CssLint\Position;
 use CssLint\Tokenizer\Parser\BlockParser;
 use CssLint\Tokenizer\TokenizerContext;
 use CssLint\Tokenizer\TokenizerContextInspector;
+use Override;
 
 /**
  * @phpstan-extends AbstractToken<array{name: string, value: string|null}, string|null>
@@ -27,6 +28,7 @@ class PropertyToken extends AbstractToken implements TokenBoundary
         parent::__construct('property', ['name' => $name, 'value' => $value], $start, $end);
     }
 
+    #[Override]
     public function canTransitionTo(string $tokenClass, TokenizerContext $tokenizerContext): bool
     {
         $tokenizerContextInspector = new TokenizerContextInspector($tokenizerContext);
@@ -51,6 +53,7 @@ class PropertyToken extends AbstractToken implements TokenBoundary
     /**
      * Gets the property value.
      */
+    #[Override]
     public function getValue(): ?string
     {
         return $this->data['value'];

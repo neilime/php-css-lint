@@ -6,6 +6,7 @@ use CssLint\Cli;
 use PHPUnit\Framework\TestCase;
 use Tests\Fixtures\Downloader\CssFileDownloader;
 use LogicException;
+use Override;
 
 class CliTest extends TestCase
 {
@@ -19,6 +20,7 @@ class CliTest extends TestCase
      */
     private $cli;
 
+    #[Override]
     public static function setUpBeforeClass(): void
     {
         foreach (self::validCssFilesProvider() as [$file]) {
@@ -30,6 +32,7 @@ class CliTest extends TestCase
         }
     }
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();
@@ -39,6 +42,7 @@ class CliTest extends TestCase
         $this->cli = new Cli();
     }
 
+    #[Override]
     protected function tearDown(): void
     {
         // Clean up any test files

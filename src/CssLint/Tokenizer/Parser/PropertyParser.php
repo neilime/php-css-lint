@@ -11,6 +11,7 @@ use CssLint\Tokenizer\TokenizerContext;
 use CssLint\Tokenizer\TokenizerContextInspector;
 use CssLint\Token\Token;
 use CssLint\TokenLinter\TokenError;
+use Override;
 
 /**
  * @extends AbstractParser<PropertyToken>
@@ -37,6 +38,7 @@ class PropertyParser extends AbstractParser
      */
     private static string $PROPERTY_END = ';';
 
+    #[Override]
     public function parseCurrentContext(TokenizerContext $tokenizerContext): Token|LintError|null
     {
         $tokenizerContextInspector = new TokenizerContextInspector($tokenizerContext);
@@ -140,6 +142,7 @@ class PropertyParser extends AbstractParser
         return $propertyToken;
     }
 
+    #[Override]
     public function getHandledTokenClass(): string
     {
         return PropertyToken::class;

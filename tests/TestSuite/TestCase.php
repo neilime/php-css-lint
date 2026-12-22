@@ -8,9 +8,11 @@ use CssLint\LintError;
 use CssLint\TokenLinter\TokenError;
 use Generator;
 use PHPUnit\Framework\TestCase as PhpUnitTestCase;
+use Override;
 
 abstract class TestCase extends PhpUnitTestCase
 {
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

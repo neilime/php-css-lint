@@ -6,6 +6,7 @@ namespace CssLint\Token;
 
 use CssLint\Position;
 use CssLint\Tokenizer\TokenizerContext;
+use Override;
 
 /**
  * @phpstan-extends AbstractToken<array{name: string, value: string|null, isBlock: bool}, string|null>
@@ -28,6 +29,7 @@ class AtRuleToken extends AbstractToken implements TokenBoundary
     /**
      * @param class-string<Token> $tokenClass
      */
+    #[Override]
     public function canTransitionTo(string $tokenClass, TokenizerContext $tokenizerContext): bool
     {
         return $this->isBlock() && $tokenClass === BlockToken::class;
@@ -50,6 +52,7 @@ class AtRuleToken extends AbstractToken implements TokenBoundary
     /**
      * Gets the at-rule value/parameters.
      */
+    #[Override]
     public function getValue(): ?string
     {
         return $this->data['value'];

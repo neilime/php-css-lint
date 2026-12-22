@@ -8,6 +8,7 @@ use CssLint\LintError;
 use CssLint\Position;
 use RuntimeException;
 use Throwable;
+use Override;
 
 /**
  * Formatter for GitLab CI Code Quality report (Code Climate JSON format).
@@ -20,11 +21,13 @@ class GitlabCiFormatter implements FormatterInterface
      */
     private $fingerprints = [];
 
+    #[Override]
     public function getName(): string
     {
         return 'gitlab-ci';
     }
 
+    #[Override]
     public function startLinting(string $source): string
     {
         // Initialize fingerprints to track issues
@@ -32,6 +35,7 @@ class GitlabCiFormatter implements FormatterInterface
         return "[";
     }
 
+    #[Override]
     public function printFatalError(?string $source, mixed $error): string
     {
         $checkName = $error instanceof Throwable ? $error::class : 'CssLint';
@@ -46,6 +50,7 @@ class GitlabCiFormatter implements FormatterInterface
         );
     }
 
+    #[Override]
     public function printLintError(string $source, LintError $lintError): string
     {
         return $this->printIssue(
@@ -58,6 +63,7 @@ class GitlabCiFormatter implements FormatterInterface
         );
     }
 
+    #[Override]
     public function endLinting(string $source, bool $isValid): string
     {
         return ']';

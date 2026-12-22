@@ -10,6 +10,7 @@ use CssLint\Token\Token;
 use CssLint\Tokenizer\TokenizerContext;
 use CssLint\Tokenizer\TokenizerContextInspector;
 use CssLint\TokenLinter\SelectorTokenLinter;
+use Override;
 
 /**
  * @extends AbstractParser<SelectorToken>
@@ -19,6 +20,7 @@ class SelectorParser extends AbstractParser
     /**
      * Performs parsing tokenizer current context, check comment part
      */
+    #[Override]
     public function parseCurrentContext(TokenizerContext $tokenizerContext): Token|LintError|null
     {
         $tokenizerContextInspector = new TokenizerContextInspector($tokenizerContext);
@@ -108,6 +110,7 @@ class SelectorParser extends AbstractParser
         return $value;
     }
 
+    #[Override]
     public function getHandledTokenClass(): string
     {
         return SelectorToken::class;

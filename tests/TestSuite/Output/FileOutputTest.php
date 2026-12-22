@@ -7,17 +7,20 @@ namespace Tests\TestSuite\Output;
 use CssLint\Output\FileOutput;
 use RuntimeException;
 use Tests\TestSuite\TestCase;
+use Override;
 
 class FileOutputTest extends TestCase
 {
     private string $tempDir;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();
         $this->tempDir = sys_get_temp_dir();
     }
 
+    #[Override]
     protected function tearDown(): void
     {
         // Clean up any test files

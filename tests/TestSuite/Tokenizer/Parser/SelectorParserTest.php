@@ -9,11 +9,13 @@ use CssLint\Token\SelectorToken;
 use CssLint\Tokenizer\Parser\SelectorParser;
 use CssLint\Tokenizer\TokenizerContext;
 use Tests\TestSuite\TestCase;
+use Override;
 
 class SelectorParserTest extends TestCase
 {
     private SelectorParser $parser;
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

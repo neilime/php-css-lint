@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace CssLint\Output;
 
 use RuntimeException;
+use Override;
 
 /**
  * File output implementation that writes to a file.
@@ -29,6 +30,7 @@ class FileOutput implements OutputInterface
         $this->fileHandle = $fileHandle;
     }
 
+    #[Override]
     public function write(string $content): void
     {
         if (fwrite($this->fileHandle, $content) === false) {
@@ -36,6 +38,7 @@ class FileOutput implements OutputInterface
         }
     }
 
+    #[Override]
     public function writeLine(string $content): void
     {
         $this->write($content . PHP_EOL);

@@ -13,6 +13,7 @@ use CssLint\Tokenizer\Parser\WhitespaceParser;
 use CssLint\TokenLinter\TokenError;
 use Generator;
 use InvalidArgumentException;
+use Override;
 
 class IndentationTokenLinter implements TokenLinter
 {
@@ -27,6 +28,7 @@ class IndentationTokenLinter implements TokenLinter
      * @param Token $token The token to lint.
      * @return Generator<TokenError> A list of issues found during linting.
      */
+    #[Override]
     public function lint(Token $token): Generator
     {
         if (!$token instanceof WhitespaceToken) {
@@ -47,6 +49,7 @@ class IndentationTokenLinter implements TokenLinter
      * @param Token $token The token to check.
      * @return bool True if the linter supports the token, false otherwise.
      */
+    #[Override]
     public function supports(Token $token): bool
     {
         return $token instanceof WhitespaceToken;
