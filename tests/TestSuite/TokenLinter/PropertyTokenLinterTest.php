@@ -61,7 +61,12 @@ class PropertyTokenLinterTest extends TestCase
     {
         // Arrange
         $blockToken = new BlockToken([], new Position(1, 0), new Position(1, 10));
-        $token = new PropertyToken($name, $value, new Position(1, 0), new Position(1, strlen($name) + strlen($value) + 1));
+        $token = new PropertyToken(
+            $name,
+            $value,
+            new Position(1, 0),
+            new Position(1, strlen($name) + strlen($value) + 1),
+        );
         $blockToken->addToken($token);
 
         // Act
@@ -76,7 +81,11 @@ class PropertyTokenLinterTest extends TestCase
         return [
             'empty property name' => ['', 'value', 'Property name is empty'],
             'unknown property' => ['unknown-prop', 'value', 'Unknown property "unknown-prop"'],
-            'property name with invalid characters' => ['#invalid-prop', 'value', 'Invalid property name format: "#invalid-prop"'],
+            'property name with invalid characters' => [
+                '#invalid-prop',
+                'value',
+                'Invalid property name format: "#invalid-prop"',
+            ],
         ];
     }
 
@@ -87,7 +96,12 @@ class PropertyTokenLinterTest extends TestCase
     {
         // Arrange
         $blockToken = new BlockToken([], new Position(1, 0), new Position(1, 10));
-        $token = new PropertyToken($name, $value, new Position(1, 0), new Position(1, strlen($name) + strlen($value) + 1));
+        $token = new PropertyToken(
+            $name,
+            $value,
+            new Position(1, 0),
+            new Position(1, strlen($name) + strlen($value) + 1),
+        );
         $blockToken->addToken($token);
 
         // Act
@@ -129,7 +143,12 @@ class PropertyTokenLinterTest extends TestCase
     {
         // Arrange
         $blockToken = new BlockToken([], new Position(1, 0), new Position(1, 10));
-        $token = new PropertyToken($name, $value, new Position(1, 0), new Position(1, strlen($name) + strlen($value) + 1));
+        $token = new PropertyToken(
+            $name,
+            $value,
+            new Position(1, 0),
+            new Position(1, strlen($name) + strlen($value) + 1),
+        );
         $blockToken->addToken($token);
 
         // Act
@@ -156,7 +175,12 @@ class PropertyTokenLinterTest extends TestCase
     {
         // Arrange
         $blockToken = new BlockToken([], new Position(1, 0), new Position(1, 10));
-        $token = new PropertyToken($name, $value, new Position(1, 0), new Position(1, strlen($name) + strlen($value) + 1));
+        $token = new PropertyToken(
+            $name,
+            $value,
+            new Position(1, 0),
+            new Position(1, strlen($name) + strlen($value) + 1),
+        );
         $blockToken->addToken($token);
 
         // Act
@@ -200,7 +224,12 @@ class PropertyTokenLinterTest extends TestCase
         $atRuleToken = new AtRuleToken($atRuleName, null, new Position(1, 0), new Position(1, 10));
         $blockToken->setPreviousToken($atRuleToken);
 
-        $token = new PropertyToken($name, $value, new Position(1, 0), new Position(1, strlen($name) + strlen($value) + 1));
+        $token = new PropertyToken(
+            $name,
+            $value,
+            new Position(1, 0),
+            new Position(1, strlen($name) + strlen($value) + 1),
+        );
         $blockToken->addToken($token);
 
         // Act
@@ -213,21 +242,35 @@ class PropertyTokenLinterTest extends TestCase
     public function invalidAtRulesPropertiesProvider(): array
     {
         return [
-            'unknown at-rule property' => ['font-face', 'unknown-prop', 'value', 'Property "unknown-prop" is not valid in @font-face rule'],
+            'unknown at-rule property' => [
+                'font-face',
+                'unknown-prop',
+                'value',
+                'Property "unknown-prop" is not valid in @font-face rule',
+            ],
         ];
     }
 
     /**
      * @dataProvider invalidAtRulesPropertiesProvider
      */
-    public function testErrorsForInvalidAtRulesProperties(string $atRuleName, string $name, string $value, string $expectedMessage): void
-    {
+    public function testErrorsForInvalidAtRulesProperties(
+        string $atRuleName,
+        string $name,
+        string $value,
+        string $expectedMessage,
+    ): void {
         // Arrange
         $blockToken = new BlockToken([], new Position(1, 0), new Position(1, 10));
         $atRuleToken = new AtRuleToken($atRuleName, null, new Position(1, 0), new Position(1, 10));
         $blockToken->setPreviousToken($atRuleToken);
 
-        $token = new PropertyToken($name, $value, new Position(1, 0), new Position(1, strlen($name) + strlen($value) + 1));
+        $token = new PropertyToken(
+            $name,
+            $value,
+            new Position(1, 0),
+            new Position(1, strlen($name) + strlen($value) + 1),
+        );
         $blockToken->addToken($token);
 
         // Act

@@ -17,7 +17,7 @@ use CssLint\Output\StdoutOutput;
 class FormatterFactory
 {
     /** @var non-empty-array<non-empty-string, FormatterInterface> */
-    private array $formaters;
+    private array $formatters;
 
     public function __construct()
     {
@@ -27,7 +27,7 @@ class FormatterFactory
             new GithubActionsFormatter(),
         ];
         foreach ($availableFormatters as $formatter) {
-            $this->formaters[$formatter->getName()] = $formatter;
+            $this->formatters[$formatter->getName()] = $formatter;
         }
     }
 
@@ -54,7 +54,7 @@ class FormatterFactory
                 throw new RuntimeException("Invalid formatter: {$formatterName}");
             }
 
-            $formatter = $this->formaters[$formatterName];
+            $formatter = $this->formatters[$formatterName];
 
             if ($outputPath === null) {
                 // Output to stdout
@@ -74,6 +74,6 @@ class FormatterFactory
      */
     public function getAvailableFormatters(): array
     {
-        return array_keys($this->formaters);
+        return array_keys($this->formatters);
     }
 }

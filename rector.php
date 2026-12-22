@@ -20,4 +20,4 @@ return RectorConfig::configure()
     ->withCache(
         cacheClass: FileCacheStorage::class,
         cacheDirectory: __DIR__ . '/tools/cache/rector'
-    );;
+    );

@@ -164,7 +164,8 @@ class LintConfiguration
 
     public function atRuleHasProperties(string $atRule): bool
     {
-        return !empty($this->atRulesPropertiesStandards[$atRule]) || !empty($this->atRulesPropertiesNonStandards[$atRule]);
+        return !empty($this->atRulesPropertiesStandards[$atRule])
+            || !empty($this->atRulesPropertiesNonStandards[$atRule]);
     }
 
     public function atRulePropertyExists(string $atRule, string $property): bool
@@ -259,9 +260,7 @@ class LintConfiguration
      */
     public function mergeAtRulesPropertiesStandards(array $standards): void
     {
-        /** @var ReferentialData $atRulesPropertiesStandards */
-        $atRulesPropertiesStandards = array_merge($this->atRulesPropertiesStandards, $standards);
-        $this->atRulesPropertiesStandards = $atRulesPropertiesStandards;
+        $this->atRulesPropertiesStandards = array_merge($this->atRulesPropertiesStandards, $standards);
     }
 
     /**
@@ -270,9 +269,7 @@ class LintConfiguration
      */
     public function mergeAtRulesPropertiesNonStandards(array $nonStandards): void
     {
-        /** @var ReferentialData $atRulesPropertiesNonStandards */
-        $atRulesPropertiesNonStandards = array_merge($this->atRulesPropertiesNonStandards, $nonStandards);
-        $this->atRulesPropertiesNonStandards = $atRulesPropertiesNonStandards;
+        $this->atRulesPropertiesNonStandards = array_merge($this->atRulesPropertiesNonStandards, $nonStandards);
     }
 
     /**

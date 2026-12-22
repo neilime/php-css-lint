@@ -88,8 +88,7 @@ class CssReferentialScraper
 
         $data = json_decode($json, true);
 
-        function isStandard(array $info): bool
-        {
+        $isStandard = static function (array $info): bool {
             return $info['__compat']['status']['standard_track'] ?? false;
         };
 
@@ -100,7 +99,7 @@ class CssReferentialScraper
         $atRulesProperties = [];
         foreach ($data['css']['at-rules'] as $atRule => $info) {
             $atRules[$atRule] = [
-                'standard' => isStandard($info),
+                'standard' => $isStandard($info),
             ];
 
             $atRulesProperties[$atRule] = [];
@@ -109,7 +108,7 @@ class CssReferentialScraper
                 // Get kebab case properties only
                 if (preg_match('/^[a-z0-9-]+$/', $property) && !isset($atRulesProperties[$property])) {
                     $atRulesProperties[$atRule][$property] = [
-                        'standard' => isStandard($propertyInfo),
+                        'standard' => $isStandard($propertyInfo),
                     ];
                 }
             }

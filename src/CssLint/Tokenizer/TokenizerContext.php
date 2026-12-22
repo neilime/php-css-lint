@@ -9,15 +9,6 @@ use CssLint\Position;
 use CssLint\Token\BlockToken;
 use CssLint\Token\Token;
 
-enum LintContextName: string
-{
-    case CONTEXT_SELECTOR = 'selector';
-    case CONTEXT_SELECTOR_CONTENT = 'selector content';
-    case CONTEXT_NESTED_SELECTOR_CONTENT = 'nested selector content';
-    case CONTEXT_PROPERTY_NAME = 'property name';
-    case CONTEXT_PROPERTY_CONTENT = 'property content';
-}
-
 /**
  * @phpstan-type Errors array<array-key, LintError>
  */

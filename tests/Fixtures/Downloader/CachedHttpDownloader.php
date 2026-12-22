@@ -16,8 +16,12 @@ class CachedHttpDownloader
     private int $requestDelayMs;
     private int $maxRetries;
 
-    public function __construct(string $namespace, string $cachePath = __DIR__ . '/../../../.cache', int $requestDelayMs = 1000, int $maxRetries = 3)
-    {
+    public function __construct(
+        string $namespace,
+        string $cachePath = __DIR__ . '/../../../.cache',
+        int $requestDelayMs = 1000,
+        int $maxRetries = 3,
+    ) {
         $this->client = new Client([
             'headers' => [
                 'User-Agent' => 'Mozilla/5.0 (compatible; FixtureDownloader/1.0)',
@@ -79,9 +83,7 @@ class CachedHttpDownloader
                     usleep($this->requestDelayMs * 1000); // Basic rate limiting
                 }
 
-                $response = $this->client->get($url, $options);
-                return $response;
-
+                return $this->client->get($url, $options);
             } catch (ClientException $e) {
                 // Check if it's a 429 (Too Many Requests) or other retryable client error
                 if ($e->getResponse() && in_array($e->getResponse()->getStatusCode(), [429, 503, 502, 504])) {

@@ -34,14 +34,25 @@ class WhitespaceParser extends AbstractParser
 
         return $this->handleTokenForCurrentContext(
             $tokenizerContext,
-            fn(?WhitespaceToken $currentWhitespaceToken = null) => $this->handleWhitespaceToken($tokenizerContext, $tokenizerContextInspector, $currentWhitespaceToken)
+            fn (?WhitespaceToken $currentWhitespaceToken = null) => $this->handleWhitespaceToken(
+                $tokenizerContext,
+                $tokenizerContextInspector,
+                $currentWhitespaceToken,
+            )
         );
     }
 
-    private function handleWhitespaceToken(TokenizerContext $tokenizerContext, TokenizerContextInspector $tokenizerContextInspector, ?WhitespaceToken $currentWhitespaceToken): ?WhitespaceToken
-    {
+    private function handleWhitespaceToken(
+        TokenizerContext $tokenizerContext,
+        TokenizerContextInspector $tokenizerContextInspector,
+        ?WhitespaceToken $currentWhitespaceToken,
+    ): ?WhitespaceToken {
         if ($currentWhitespaceToken) {
-            $currentWhitespaceToken = $this->updateWhitespaceToken($tokenizerContext, $tokenizerContextInspector, $currentWhitespaceToken);
+            $currentWhitespaceToken = $this->updateWhitespaceToken(
+                $tokenizerContext,
+                $tokenizerContextInspector,
+                $currentWhitespaceToken,
+            );
             // If we encounter an another char than a space, we finalize the current whitespace token
             if (!$tokenizerContextInspector->lastCharIsSpace()) {
                 return $currentWhitespaceToken;
@@ -76,8 +87,10 @@ class WhitespaceParser extends AbstractParser
         return false;
     }
 
-    private function createWhitespaceToken(TokenizerContext $tokenizerContext, TokenizerContextInspector $tokenizerContextInspector): WhitespaceToken
-    {
+    private function createWhitespaceToken(
+        TokenizerContext $tokenizerContext,
+        TokenizerContextInspector $tokenizerContextInspector,
+    ): WhitespaceToken {
         $lastChar = $tokenizerContextInspector->lastChar();
         if ($lastChar === null) {
             throw new LogicException('Last char is null');
@@ -89,8 +102,11 @@ class WhitespaceParser extends AbstractParser
         );
     }
 
-    private function updateWhitespaceToken(TokenizerContext $tokenizerContext, TokenizerContextInspector $tokenizerContextInspector, WhitespaceToken $currentWhitespaceToken): WhitespaceToken
-    {
+    private function updateWhitespaceToken(
+        TokenizerContext $tokenizerContext,
+        TokenizerContextInspector $tokenizerContextInspector,
+        WhitespaceToken $currentWhitespaceToken,
+    ): WhitespaceToken {
         $content = $tokenizerContext->getCurrentContent();
         $content = str_replace(self::$END_OF_LINE_CHARS, '', $content);
 

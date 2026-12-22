@@ -132,10 +132,12 @@ class Tokenizer
                 break;
             }
 
-            $enterInNewBlock = $this->tokenizerContext->getCurrentBlockToken() !== $currentBlockToken && BlockParser::isBlockStart($this->tokenizerContext);
+            $enterInNewBlock = $this->tokenizerContext->getCurrentBlockToken() !== $currentBlockToken
+                && BlockParser::isBlockStart($this->tokenizerContext);
 
             // Handle token transitions using TokenBoundary interface
-            $shouldParseWithAnotherParser = $generatedToken instanceof TokenBoundary && $this->findNextCompatibleParser($generatedToken) !== null;
+            $shouldParseWithAnotherParser = $generatedToken instanceof TokenBoundary
+                && $this->findNextCompatibleParser($generatedToken) !== null;
 
             // Token has been generated, reset current content
             if ($generatedToken || $enterInNewBlock) {
@@ -240,11 +242,6 @@ class Tokenizer
             );
 
             if (!$currentToken instanceof WhitespaceToken) {
-                $value = $currentToken->getValue();
-                if (is_array($value)) {
-                    $value = json_encode($value);
-                }
-
                 yield new TokenError(
                     LintErrorKey::UNCLOSED_TOKEN,
                     sprintf('Unclosed "%s" detected', $currentToken->getType()),
@@ -282,7 +279,8 @@ class Tokenizer
         $end = $blockToken->getEnd() ?? $this->tokenizerContext->getCurrentPosition();
         $blockTokenTokens = $blockToken->getValue();
         foreach ($blockTokenTokens as $token) {
-            $isLastWhitespaceToken = $token instanceof WhitespaceToken && $token === $blockTokenTokens[count($blockTokenTokens) - 1];
+            $isLastWhitespaceToken = $token instanceof WhitespaceToken
+                && $token === $blockTokenTokens[count($blockTokenTokens) - 1];
             if (!$token->isComplete() && !$isLastWhitespaceToken) {
                 $token->setEnd($end);
                 yield new TokenError(

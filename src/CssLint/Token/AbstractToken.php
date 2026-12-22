@@ -10,7 +10,12 @@ use JsonSerializable;
 
 /**
  * @phpstan-import-type SerializedPosition from Position
- * @phpstan-type SerializedToken array{ type: string, value: mixed, start: SerializedPosition, end: SerializedPosition|null }
+ * @phpstan-type SerializedToken array{
+ *     type: string,
+ *     value: mixed,
+ *     start: SerializedPosition,
+ *     end: SerializedPosition|null,
+ * }
  * @template TData
  * @template TValue of Token[]|string|null = Token[]|string|null
  * @phpstan-implements Token<TValue>
@@ -29,7 +34,8 @@ abstract class AbstractToken implements Token
         protected mixed $data,
         private readonly Position $start,
         private ?Position $end = null
-    ) {}
+    ) {
+    }
 
     public function getType(): string
     {
@@ -71,7 +77,10 @@ abstract class AbstractToken implements Token
         if ($value instanceof JsonSerializable) {
             $value = $value->jsonSerialize();
         } elseif (is_array($value)) {
-            $value = array_map(fn($item) => $item instanceof JsonSerializable ? $item->jsonSerialize() : $item, $value);
+            $value = array_map(
+                fn ($item) => $item instanceof JsonSerializable ? $item->jsonSerialize() : $item,
+                $value,
+            );
         }
 
         return [

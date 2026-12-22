@@ -5,19 +5,18 @@ declare(strict_types=1);
 namespace CssLint\Output\Formatter;
 
 use CssLint\LintError;
-use PhpCsFixer\DocBlock\Annotation;
 use Throwable;
-
-enum AnnotationType: string
-{
-    case ERROR = 'error';
-    case WARNING = 'warning';
-    case NOTICE = 'notice';
-}
 
 /**
  * Formatter for GitHub Actions annotations.
- * @phpstan-type AnnotationProperties array{title?: string|null, file?: string|null, col?: int|null, endColumn?: int|null, line?: int|null, endLine?: int|null}
+ * @phpstan-type AnnotationProperties array{
+ *     title?: string|null,
+ *     file?: string|null,
+ *     col?: int|null,
+ *     endColumn?: int|null,
+ *     line?: int|null,
+ *     endLine?: int|null,
+ * }
  */
 class GithubActionsFormatter implements FormatterInterface
 {
@@ -93,10 +92,10 @@ class GithubActionsFormatter implements FormatterInterface
     {
         $nonNullProperties = array_filter(
             $annotationProperties,
-            static fn($value): bool => $value !== null
+            static fn ($value): bool => $value !== null
         );
         $sanitizedProperties = array_map(
-            fn($key, $value): string => sprintf('%s=%s', $key, $this->sanitizeAnnotationProperty($value)),
+            fn ($key, $value): string => sprintf('%s=%s', $key, $this->sanitizeAnnotationProperty($value)),
             array_keys($nonNullProperties),
             $nonNullProperties
         );

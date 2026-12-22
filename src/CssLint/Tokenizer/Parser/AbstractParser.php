@@ -41,8 +41,10 @@ abstract class AbstractParser implements Parser
      * @param callable(?TToken): (TToken|LintError|null) $generateToken
      * @return TToken|LintError|null
      */
-    protected function handleTokenForCurrentContext(TokenizerContext $tokenizerContext, callable $generateToken): Token|LintError|null
-    {
+    protected function handleTokenForCurrentContext(
+        TokenizerContext $tokenizerContext,
+        callable $generateToken,
+    ): Token|LintError|null {
         $currentParsingToken = $tokenizerContext->getCurrentToken();
         if (!$this->shouldHandleCurrentParsingToken($currentParsingToken)) {
             return null;

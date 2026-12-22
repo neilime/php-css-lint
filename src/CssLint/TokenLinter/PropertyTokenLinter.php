@@ -24,7 +24,8 @@ class PropertyTokenLinter implements TokenLinter
 
     public function __construct(
         private readonly LintConfiguration $lintConfiguration,
-    ) {}
+    ) {
+    }
 
     /**
      * Lints a token and returns a list of issues found.
@@ -62,7 +63,6 @@ class PropertyTokenLinter implements TokenLinter
      */
     private function lintPropertyName(PropertyToken $token): Generator
     {
-        /** @var PropertyToken $token */
         $name = $token->getName();
         if (!$name) {
             yield new TokenError(

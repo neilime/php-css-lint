@@ -2,7 +2,6 @@
 
 namespace Tests\TestSuite\Tokenizer;
 
-use CssLint\LintConfiguration;
 use CssLint\Tokenizer\Tokenizer;
 use PHPUnit\Framework\TestCase;
 
@@ -15,7 +14,7 @@ class TokenizerTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->tokenizer = new Tokenizer(new LintConfiguration());
+        $this->tokenizer = new Tokenizer();
     }
 
     public function testTokenizeInvalidUnclosedBlock()
@@ -193,7 +192,9 @@ class TokenizerTest extends TestCase
     public function testTokenizeWithMultilineComments()
     {
         // Arrange
-        $stream = $this->getStream("/**\nThis is a comment\nThis is an another comment\n**/\n.button { display: block; }");
+        $stream = $this->getStream(
+            "/**\nThis is a comment\nThis is an another comment\n**/\n.button { display: block; }",
+        );
 
         // Act
         $tokensOrErrors = iterator_to_array($this->tokenizer->tokenize($stream), false);

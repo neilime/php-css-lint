@@ -31,7 +31,7 @@ class Linter
 
     /**
      * Constructor
-     * @param LintConfiguration $lintConfiguration An instance of the LintConfiguration class to provide css properties knowledge
+     * @param LintConfiguration $lintConfiguration The CSS rules to validate.
      */
     public function __construct(?LintConfiguration $lintConfiguration = null, ?Tokenizer $tokenizer = null)
     {

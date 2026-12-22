@@ -13,7 +13,7 @@ use Exception;
 
 class PlainFormatterTest extends TestCase
 {
-    private readonly PlainFormatter $formatter;
+    private PlainFormatter $formatter;
 
     protected function setUp(): void
     {
@@ -72,7 +72,8 @@ class PlainFormatterTest extends TestCase
 
         // Assert
         $this->assertSame(
-            "\033[31m    - [invalid_at_rule_declaration]: issue found (line 1, column 1 to line 1, column 1)\033[0m" . PHP_EOL,
+            "\033[31m    - [invalid_at_rule_declaration]: issue found"
+            . " (line 1, column 1 to line 1, column 1)\033[0m" . PHP_EOL,
             $content
         );
     }

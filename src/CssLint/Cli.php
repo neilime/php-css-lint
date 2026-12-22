@@ -73,7 +73,8 @@ class Cli
             'Usage:' . PHP_EOL
                 . '------' . PHP_EOL
                 . PHP_EOL
-                . '  ' . self::SCRIPT_NAME . " [--options='{ }'] [--formatter=name] [--formatter=name:path] input_to_lint" . PHP_EOL
+                . '  ' . self::SCRIPT_NAME
+                . " [--options='{ }'] [--formatter=name] [--formatter=name:path] input_to_lint" . PHP_EOL
                 . PHP_EOL
                 . 'Arguments:' . PHP_EOL
                 . '----------' . PHP_EOL
@@ -95,7 +96,8 @@ class Cli
                 . '    Examples:' . PHP_EOL
                 . '      output to stdout: --formatter=' . $defaultFormatter . PHP_EOL
                 . '      output to file: --formatter=' . $defaultFormatter . ':report.txt' . PHP_EOL
-                . '      multiple outputs: --formatter=' . $defaultFormatter . ' --formatter=' . $availableFormatters[1] . ':report.json' . PHP_EOL
+                . '      multiple outputs: --formatter=' . $defaultFormatter
+                . ' --formatter=' . $availableFormatters[1] . ':report.json' . PHP_EOL
                 . PHP_EOL
                 . '  input_to_lint' . PHP_EOL
                 . '    The CSS file path (absolute or relative)' . PHP_EOL
@@ -117,11 +119,14 @@ class Cli
                 . '    ' . self::SCRIPT_NAME
                 . ' --options=\'{ "allowedIndentationChars": ["\t"] }\' ".test { color: red; }"' . PHP_EOL . PHP_EOL
                 . '  Output to a file:' . PHP_EOL
-                . '    ' . self::SCRIPT_NAME . ' --formatter=plain:output.txt ".test { color: red; }"' . PHP_EOL . PHP_EOL
+                . '    ' . self::SCRIPT_NAME
+                . ' --formatter=plain:output.txt ".test { color: red; }"' . PHP_EOL . PHP_EOL
                 . '  Generate GitLab CI report:' . PHP_EOL
-                . '    ' . self::SCRIPT_NAME . ' --formatter=gitlab-ci:report.json "./path/to/css_file.css"' . PHP_EOL . PHP_EOL
+                . '    ' . self::SCRIPT_NAME
+                . ' --formatter=gitlab-ci:report.json "./path/to/css_file.css"' . PHP_EOL . PHP_EOL
                 . '  Multiple outputs (console and file):' . PHP_EOL
-                . '    ' . self::SCRIPT_NAME . ' --formatter=plain --formatter=gitlab-ci:ci-report.json ".test { color: red; }"' . PHP_EOL . PHP_EOL
+                . '    ' . self::SCRIPT_NAME
+                . ' --formatter=plain --formatter=gitlab-ci:ci-report.json ".test { color: red; }"' . PHP_EOL . PHP_EOL
         );
     }
 
@@ -188,7 +193,7 @@ class Cli
             'nonStandards',
         ];
 
-        foreach ($options as $key => $value) {
+        foreach (array_keys($options) as $key) {
             if (!in_array($key, $allowedKeys)) {
                 throw new RuntimeException(sprintf('Invalid option key: "%s"', $key));
             }

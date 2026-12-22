@@ -18,7 +18,8 @@ class Position implements JsonSerializable
     public function __construct(
         private readonly int $line = 1,
         private readonly int $column = 1,
-    ) {}
+    ) {
+    }
 
     /**
      * @return int<1, max>

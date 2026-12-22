@@ -43,12 +43,19 @@ class CommentParser extends AbstractParser
 
         return $this->handleTokenForCurrentContext(
             $tokenizerContext,
-            fn(?CommentToken $currentToken = null) => $this->handleCommentToken($tokenizerContext, $tokenizerContextInspector, $currentToken)
+            fn (?CommentToken $currentToken = null) => $this->handleCommentToken(
+                $tokenizerContext,
+                $tokenizerContextInspector,
+                $currentToken,
+            )
         );
     }
 
-    private function handleCommentToken(TokenizerContext $tokenizerContext, TokenizerContextInspector $tokenizerContextInspector, ?CommentToken $currentToken): ?CommentToken
-    {
+    private function handleCommentToken(
+        TokenizerContext $tokenizerContext,
+        TokenizerContextInspector $tokenizerContextInspector,
+        ?CommentToken $currentToken,
+    ): ?CommentToken {
         if ($currentToken) {
             $currentToken = $this->updateCommentToken($tokenizerContext, $currentToken);
             if ($this->isCommentEnd($tokenizerContextInspector)) {
@@ -105,7 +112,7 @@ class CommentParser extends AbstractParser
         foreach (self::$END_OF_LINE_CHARS as $endOfLineChar) {
             $commentLines = explode($endOfLineChar, $commentValue);
             $commentLines = array_map(
-                fn(string $line) => trim(self::removeStartingString(trim($line), self::$COMMENT_START_LINE_CHAR)),
+                fn (string $line) => trim(self::removeStartingString(trim($line), self::$COMMENT_START_LINE_CHAR)),
                 $commentLines
             );
             $commentValue = implode($endOfLineChar, $commentLines);

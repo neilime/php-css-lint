@@ -18,7 +18,8 @@ class IndentationTokenLinter implements TokenLinter
 {
     public function __construct(
         private readonly LintConfiguration $lintConfiguration,
-    ) {}
+    ) {
+    }
 
     /**
      * Lints a token and returns a list of issues found.
@@ -106,8 +107,6 @@ class IndentationTokenLinter implements TokenLinter
                     $currentPosition,
                     $currentCharError
                 );
-                $currentCharError = null;
-                $currentCharErrorStart = null;
             }
             $lineNumber++;
         }
