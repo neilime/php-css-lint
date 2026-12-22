@@ -8,7 +8,9 @@ use CssLint\Token\Token;
 
 final readonly class TokenizerContextInspector
 {
-    public function __construct(private TokenizerContext $tokenizerContext) {}
+    public function __construct(private TokenizerContext $tokenizerContext)
+    {
+    }
 
     public function lastChar(): ?string
     {
@@ -66,6 +68,8 @@ final readonly class TokenizerContextInspector
 
     public function hasOpenStringOrParenthesisContext(): bool
     {
-        return TokenizerStringInspector::hasOpenStringOrParenthesisContext($this->tokenizerContext->getCurrentContent());
+        return TokenizerStringInspector::hasOpenStringOrParenthesisContext(
+            $this->tokenizerContext->getCurrentContent(),
+        );
     }
 }

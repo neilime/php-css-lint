@@ -17,7 +17,7 @@ interface Parser
      * Parses a tokenizer current context and returns a token or an error if applicable.
      *
      * @param TokenizerContext $tokenizerContext The context of the tokenizer to parse.
-     * @return TToken|LintError|null A token if parsing is successful, an error if there is an issue, or null if no action is taken.
+     * @return TToken|LintError|null A parsed token, an error or null if no action is needed.
      */
     public function parseCurrentContext(TokenizerContext $tokenizerContext): Token|LintError|null;
 

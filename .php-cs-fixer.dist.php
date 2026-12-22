@@ -10,8 +10,9 @@ $finder = Finder::create()
 
 return (new Config())
     ->setRules([
-        '@PER-CS' => true,
-        '@PHP84Migration' => true,
+        '@PSR12' => true,
+        '@PHP82Migration' => true,
+        'array_indentation' => true,
         'fully_qualified_strict_types' => [
             'import_symbols' => true,
         ],

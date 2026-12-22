@@ -205,7 +205,7 @@ class LinterTest extends TestCase
             );
 
         // Assert
-        $this->assertErrorsEquals([], $errors, json_encode($errors, JSON_PRETTY_PRINT));
+        $this->assertErrorsEquals([], $errors);
     }
 
     public function testUnclosedCommentIsReportedAtEndOfInput(): void
@@ -249,7 +249,7 @@ class LinterTest extends TestCase
             );
 
         // Assert
-        $this->assertErrorsEquals([], $errors, json_encode($errors, JSON_PRETTY_PRINT));
+        $this->assertErrorsEquals([], $errors);
     }
 
     public function testLintNotValidCssFile()

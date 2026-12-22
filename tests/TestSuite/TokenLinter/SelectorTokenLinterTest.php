@@ -80,7 +80,7 @@ class SelectorTokenLinterTest extends TestCase
      */
     public function testErrorsForInvalidSelectors(string $selector, $message): void
     {
-        // Arrance
+        // Arrange
         $token = new SelectorToken($selector, new Position(1, 0), new Position(1, strlen($selector)));
 
         // Act

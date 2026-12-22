@@ -22,7 +22,10 @@ class MdnPropertiesParser
                 $statements = array_is_list($support) ? $support : [$support];
                 foreach ($statements as $statement) {
                     $alias = $statement['alternative_name'] ?? null;
-                    if (!is_string($alias) || $alias === '' || empty($statement['version_added']) || !empty($statement['version_removed'])) {
+                    if (
+                        !is_string($alias) || $alias === ''
+                        || empty($statement['version_added']) || !empty($statement['version_removed'])
+                    ) {
                         continue;
                     }
 

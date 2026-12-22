@@ -29,21 +29,32 @@ class SelectorParser extends AbstractParser
 
         $token = $this->handleTokenForCurrentContext(
             $tokenizerContext,
-            fn(?SelectorToken $currentToken = null) => $this->handleSelectorToken($tokenizerContext, $tokenizerContextInspector, $currentToken)
+            fn (?SelectorToken $currentToken = null) => $this->handleSelectorToken(
+                $tokenizerContext,
+                $tokenizerContextInspector,
+                $currentToken,
+            )
         );
 
         if (BlockParser::isBlockStart($tokenizerContext)) {
             $token = $this->handleTokenForCurrentContext(
                 $tokenizerContext,
-                fn(?SelectorToken $currentToken = null) => $this->handleSelectorToken($tokenizerContext, $tokenizerContextInspector, $currentToken)
+                fn (?SelectorToken $currentToken = null) => $this->handleSelectorToken(
+                    $tokenizerContext,
+                    $tokenizerContextInspector,
+                    $currentToken,
+                )
             );
         }
 
         return $token;
     }
 
-    private function handleSelectorToken(TokenizerContext $tokenizerContext, TokenizerContextInspector $tokenizerContextInspector, ?SelectorToken $currentToken): ?SelectorToken
-    {
+    private function handleSelectorToken(
+        TokenizerContext $tokenizerContext,
+        TokenizerContextInspector $tokenizerContextInspector,
+        ?SelectorToken $currentToken,
+    ): ?SelectorToken {
         if ($currentToken) {
             $currentToken = $this->updateSelectorToken($tokenizerContext, $currentToken);
 
@@ -61,8 +72,10 @@ class SelectorParser extends AbstractParser
         return null;
     }
 
-    private function isSelector(TokenizerContext $tokenizerContext, TokenizerContextInspector $tokenizerContextInspector): bool
-    {
+    private function isSelector(
+        TokenizerContext $tokenizerContext,
+        TokenizerContextInspector $tokenizerContextInspector,
+    ): bool {
         if (!$tokenizerContextInspector->currentContentEndsWith(BlockParser::$BLOCK_START)) {
             return false;
         }
@@ -79,8 +92,10 @@ class SelectorParser extends AbstractParser
         );
     }
 
-    private function updateSelectorToken(TokenizerContext $tokenizerContext, SelectorToken $selectorToken): SelectorToken
-    {
+    private function updateSelectorToken(
+        TokenizerContext $tokenizerContext,
+        SelectorToken $selectorToken,
+    ): SelectorToken {
         // remove last character which is the block start
         $selectorToken->setValue($this->getSelectorValue($tokenizerContext));
         return $selectorToken;

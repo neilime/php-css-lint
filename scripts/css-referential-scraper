@@ -12,7 +12,7 @@ $scraper = new CssReferentialScraper($forceRefresh);
 echo "Fetching CSS referentials...\n";
 $referentials = $scraper->fetchReferentials();
 
-echo "Fetched " . count($referentials['properties']) . " propertie(s)\n";
+echo "Fetched " . count($referentials['properties']) . " properties\n";
 $cssPropertiesFile = __DIR__ . '/../tests/fixtures/css-properties.json';
 $scraper->saveToJson($referentials['properties'], $cssPropertiesFile);
 echo "Saved to {$cssPropertiesFile}\n";

@@ -100,8 +100,10 @@ class PropertyParser extends AbstractParser
         );
     }
 
-    private function updatePropertyToken(TokenizerContext $tokenizerContext, PropertyToken $propertyToken): PropertyToken|TokenError
-    {
+    private function updatePropertyToken(
+        TokenizerContext $tokenizerContext,
+        PropertyToken $propertyToken,
+    ): PropertyToken|TokenError {
         $currentContent = $tokenizerContext->getCurrentContent();
 
         foreach (

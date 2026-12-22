@@ -13,7 +13,7 @@ use Exception;
 
 class GitlabCiFormatterTest extends TestCase
 {
-    private readonly GitlabCiFormatter $formatter;
+    private GitlabCiFormatter $formatter;
 
     protected function setUp(): void
     {
@@ -102,7 +102,17 @@ class GitlabCiFormatterTest extends TestCase
 
         // Compute payload and fingerprint
         $severity = 'major';
-        $payload = sprintf("%s:%s:%s:%s:%d:%d:%d:%d", $path, $severity, $key->value, $message, $line, $col, $line, $col);
+        $payload = sprintf(
+            "%s:%s:%s:%s:%d:%d:%d:%d",
+            $path,
+            $severity,
+            $key->value,
+            $message,
+            $line,
+            $col,
+            $line,
+            $col,
+        );
         $fingerprint = md5($payload);
 
         $issue = [
@@ -143,7 +153,7 @@ class GitlabCiFormatterTest extends TestCase
         $this->assertCount(2, $issues);
 
         // Ensure fingerprints are different
-        $fingerprints = array_map(fn($issue) => $issue['fingerprint'], $issues);
+        $fingerprints = array_map(fn ($issue) => $issue['fingerprint'], $issues);
         $this->assertCount(count(array_unique($fingerprints)), $fingerprints, 'Duplicate fingerprints found in output');
     }
 }

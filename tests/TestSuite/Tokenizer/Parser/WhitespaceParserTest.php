@@ -31,8 +31,12 @@ class WhitespaceParserTest extends TestCase
     /**
      * @dataProvider whitespaceProvider
      */
-    public function testParsesWhitespace(string $content, string $expectedValue, Position $expectedStart, Position $expectedEnd): void
-    {
+    public function testParsesWhitespace(
+        string $content,
+        string $expectedValue,
+        Position $expectedStart,
+        Position $expectedEnd,
+    ): void {
         // Arrange
         $tokenizerContext = new TokenizerContext();
         $tokenizerContext->incrementLine();

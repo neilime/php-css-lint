@@ -11,7 +11,12 @@ use Stringable;
 
 /**
  * @phpstan-import-type SerializedPosition from Position
- * @phpstan-type SerializedLintError array{ key: string, message: string, start: SerializedPosition, end: SerializedPosition }
+ * @phpstan-type SerializedLintError array{
+ *     key: string,
+ *     message: string,
+ *     start: SerializedPosition,
+ *     end: SerializedPosition,
+ * }
  */
 class LintError implements JsonSerializable, Stringable
 {
@@ -23,7 +28,8 @@ class LintError implements JsonSerializable, Stringable
         private readonly string $message,
         private readonly Position $start,
         private readonly Position $end,
-    ) {}
+    ) {
+    }
 
     public static function fromTokenizerContext(
         LintErrorKey $key,

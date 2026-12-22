@@ -18,7 +18,9 @@ class AtRuleTokenLinter implements TokenLinter
     private static string $AT_RULE_LAYER = 'layer';
     private static string $AT_RULE_LAYER_NAME_PATTERN = '/^[a-zA-Z0-9-_,\s]+$/';
 
-    public function __construct(private readonly LintConfiguration $lintConfiguration) {}
+    public function __construct(private readonly LintConfiguration $lintConfiguration)
+    {
+    }
 
     public function supports(Token $token): bool
     {

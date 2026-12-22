@@ -24,9 +24,9 @@ class CssFileDownloader
         }
 
         $files = [
-            'bootstrap.css' => $this->resolveWithCache('bootstrap', fn() => $this->resolveLatestBootstrapUrl()),
-            'tailwind.css' => $this->resolveWithCache('tailwind', fn() => $this->resolveLatestTailwindUrl()),
-            'normalize.css' => $this->resolveWithCache('normalize', fn() => $this->resolveLatestNormalizeUrl()),
+            'bootstrap.css' => $this->resolveWithCache('bootstrap', fn () => $this->resolveLatestBootstrapUrl()),
+            'tailwind.css' => $this->resolveWithCache('tailwind', fn () => $this->resolveLatestTailwindUrl()),
+            'normalize.css' => $this->resolveWithCache('normalize', fn () => $this->resolveLatestNormalizeUrl()),
         ];
 
         foreach ($files as $filename => $url) {

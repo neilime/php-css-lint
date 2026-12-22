@@ -31,7 +31,11 @@ class AtRuleParserTest extends TestCase
             'font-face rule' => ['@font-face {', 'font-face', null],
             'supports rule' => ['@supports (display: grid) {', 'supports', '(display: grid)'],
             'page rule' => ['@page :first {', 'page', ':first'],
-            'namespace rule' => ['@namespace svg url("http://www.w3.org/2000/svg");', 'namespace', 'svg url("http://www.w3.org/2000/svg")'],
+            'namespace rule' => [
+                '@namespace svg url("http://www.w3.org/2000/svg");',
+                'namespace',
+                'svg url("http://www.w3.org/2000/svg")',
+            ],
         ];
     }
 
@@ -85,7 +89,6 @@ class AtRuleParserTest extends TestCase
     {
         // Arrange
         $content = '@media screen;';
-        $tokenizerContext = new TokenizerContext();
         $blockToken = new BlockToken([], new Position(1, 0));
         $tokenizerContext = new TokenizerContext();
         $tokenizerContext->setCurrentBlockToken($blockToken);

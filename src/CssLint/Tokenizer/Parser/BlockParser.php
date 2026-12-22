@@ -59,7 +59,9 @@ class BlockParser extends AbstractParser
     public static function isBlockEnd(TokenizerContext $tokenizerContext, bool $fullContent = false): bool
     {
         $tokenizerContextInspector = new TokenizerContextInspector($tokenizerContext);
-        $value = $fullContent ? trim($tokenizerContext->getCurrentContent()) : $tokenizerContextInspector->nthLastChars(strlen(self::$BLOCK_END));
+        $value = $fullContent
+            ? trim($tokenizerContext->getCurrentContent())
+            : $tokenizerContextInspector->nthLastChars(strlen(self::$BLOCK_END));
 
         return $value === self::$BLOCK_END;
     }

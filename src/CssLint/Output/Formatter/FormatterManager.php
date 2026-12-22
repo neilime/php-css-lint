@@ -19,7 +19,9 @@ class FormatterManager
      * Constructor for FormatterManager.
      * @param OutputFormatters $outputFormatters List of output formatters tuples to manage.
      */
-    public function __construct(private readonly array $outputFormatters) {}
+    public function __construct(private readonly array $outputFormatters)
+    {
+    }
 
     public function startLinting(string $source): void
     {

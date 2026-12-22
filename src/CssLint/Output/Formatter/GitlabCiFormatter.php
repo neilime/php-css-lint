@@ -9,14 +9,6 @@ use CssLint\Position;
 use RuntimeException;
 use Throwable;
 
-enum IssueSeverity: string
-{
-    case CRITICAL = 'critical';
-    case MAJOR = 'major';
-    case MINOR = 'minor';
-    case INFO = 'info';
-}
-
 /**
  * Formatter for GitLab CI Code Quality report (Code Climate JSON format).
  */
@@ -71,8 +63,14 @@ class GitlabCiFormatter implements FormatterInterface
         return ']';
     }
 
-    private function printIssue(string $path, IssueSeverity $severity, string $checkName, string $message, Position $begin, ?Position $end = null): string
-    {
+    private function printIssue(
+        string $path,
+        IssueSeverity $severity,
+        string $checkName,
+        string $message,
+        Position $begin,
+        ?Position $end = null,
+    ): string {
         $content = $this->printCommaIfNeeded();
 
         $fingerprint = $this->generateFingerprint(
@@ -116,11 +114,16 @@ class GitlabCiFormatter implements FormatterInterface
         return '';
     }
 
-    private function generateFingerprint(string $path, IssueSeverity $severity, string $checkName, string $message, Position $begin, ?Position $end = null): string
-    {
+    private function generateFingerprint(
+        string $path,
+        IssueSeverity $severity,
+        string $checkName,
+        string $message,
+        Position $begin,
+        ?Position $end = null,
+    ): string {
         $attempts = 0;
         while ($attempts < 10) {
-
             $payload = "{$path}:{$severity->value}:{$checkName}:{$message}:{$begin->getLine()}:{$begin->getColumn()}";
             if ($end) {
                 $payload .= ":{$end->getLine()}:{$end->getColumn()}";

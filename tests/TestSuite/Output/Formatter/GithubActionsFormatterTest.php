@@ -15,7 +15,7 @@ use CssLint\Position;
 
 class GithubActionsFormatterTest extends TestCase
 {
-    private readonly GithubActionsFormatter $formatter;
+    private GithubActionsFormatter $formatter;
 
     protected function setUp(): void
     {
@@ -76,7 +76,8 @@ class GithubActionsFormatterTest extends TestCase
 
         // Assert
         $this->assertSame(
-            "::error file=file.css,line=10,col=5,endLine=10,endColumn=5::invalid_at_rule_declaration - issue found" . PHP_EOL,
+            "::error file=file.css,line=10,col=5,endLine=10,endColumn=5::"
+            . "invalid_at_rule_declaration - issue found" . PHP_EOL,
             $content
         );
     }
