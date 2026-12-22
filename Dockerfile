@@ -1,6 +1,6 @@
-ARG VERSION=8.6
+ARG VERSION=cli
 
-FROM php:${VERSION}-cli
+FROM php:${VERSION}
 
 # FIXME: Use a released PCOV package once https://github.com/krakjoe/pcov/issues/138 is resolved.
 # This immutable source includes the merged PHP 8.6 fix: https://github.com/krakjoe/pcov/pull/134.

@@ -4,9 +4,12 @@ namespace Tests\TestSuite;
 
 use CssLint\Cli;
 use PHPUnit\Framework\TestCase;
+use Tests\Fixtures\Downloader\CssFileDownloader;
 
 class CliTest extends TestCase
 {
+    private const FIXTURES_DIR = __DIR__ . '/../fixtures';
+
     private string $tempDir;
     private string $testFixturesDir;
 
@@ -15,10 +18,21 @@ class CliTest extends TestCase
      */
     private $cli;
 
+    public static function setUpBeforeClass(): void
+    {
+        foreach (self::validCssFilesProvider() as [$file]) {
+            if (!is_file(self::FIXTURES_DIR . '/' . $file)) {
+                $downloader = new CssFileDownloader();
+                $downloader->downloadLatestFiles(self::FIXTURES_DIR);
+                return;
+            }
+        }
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
-        $this->testFixturesDir =  realpath(__DIR__ . '/../fixtures');
+        $this->testFixturesDir = realpath(self::FIXTURES_DIR);
         $this->tempDir = sys_get_temp_dir();
 
         $this->cli = new Cli();
@@ -191,7 +205,7 @@ class CliTest extends TestCase
         $this->assertStringContainsString("[]", file_get_contents($outputFile));
     }
 
-    public function validCssFilesProvider(): array
+    public static function validCssFilesProvider(): array
     {
         return [
             'bootstrap.css' => ['bootstrap.css'],
