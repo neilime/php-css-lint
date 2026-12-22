@@ -11,34 +11,18 @@ on:
 permissions: {}
 jobs:
   php:
-    uses: hoverkraft-tech/ci-github-php/.github/workflows/continuous-integration.yml@db7b1b090b700e304dd243a33f76c5477241920b # 4.0.0
+    # FIXME: Pin the release that includes https://github.com/hoverkraft-tech/ci-github-php/pull/58
+    uses: hoverkraft-tech/ci-github-php/.github/workflows/continuous-integration.yml@ba2b0b7d6103adc78552d213caa6b4b922648a19 # PR #58
     permissions:
       actions: read
       contents: read
     with:
       ignore-plugins: false
-      # Run lint once on the toolchain in .php-version. The test matrix follows Composer.
-      lint: "false"
       test: '{"cache":".cache"}'
       package: |
         {
           "tests": "php-css-lint '.example { color: red; }'\nif php-css-lint '.example { unknown-property: invalid; }'; then\n  echo 'Invalid CSS unexpectedly passed validation.' >&2\n  exit 1\nfi"
         }
-  lint:
-    name: PHP lint
-    runs-on: ubuntu-latest
-    permissions:
-      actions: read
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: hoverkraft-tech/ci-github-php/actions/setup-php@db7b1b090b700e304dd243a33f76c5477241920b # 4.0.0
-        with:
-          coverage: none
-          ignore-plugins: false
-      - uses: hoverkraft-tech/ci-github-php/actions/lint@db7b1b090b700e304dd243a33f76c5477241920b # 4.0.0
   documentation:
     uses: hoverkraft-tech/ci-github-php/.github/workflows/documentation.yml@db7b1b090b700e304dd243a33f76c5477241920b # 4.0.0
     permissions:
