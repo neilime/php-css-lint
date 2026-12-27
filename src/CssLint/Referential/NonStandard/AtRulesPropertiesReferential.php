@@ -16,12 +16,16 @@ class AtRulesPropertiesReferential extends AbstractReferential
      * @var ReferentialData
      */
     public static array $referential = [
-        'font-face'
-        => [
+        'font-face' =>
+        [
             'font-variant' => true,
         ],
-        'media'
-        => [
+        'font-feature-values' =>
+        [
+            'historical-forms' => true,
+        ],
+        'media' =>
+        [
             '-moz-device-pixel-ratio' => true,
             '-webkit-animation' => true,
             '-webkit-transform-2d' => true,

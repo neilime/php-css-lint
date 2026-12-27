@@ -16,8 +16,8 @@ class AtRulesPropertiesReferential extends AbstractReferential
      * @var ReferentialData
      */
     public static array $referential = [
-        'counter-style'
-        => [
+        'counter-style' =>
+        [
             'additive-symbols' => true,
             'fallback' => true,
             'negative' => true,
@@ -29,8 +29,8 @@ class AtRulesPropertiesReferential extends AbstractReferential
             'symbols' => true,
             'system' => true,
         ],
-        'font-face'
-        => [
+        'font-face' =>
+        [
             'ascent-override' => true,
             'descent-override' => true,
             'font-display' => true,
@@ -46,33 +46,32 @@ class AtRulesPropertiesReferential extends AbstractReferential
             'src' => true,
             'unicode-range' => true,
         ],
-        'font-feature-values'
-        => [
+        'font-feature-values' =>
+        [
             'annotation' => true,
             'character-variant' => true,
-            'historical-forms' => true,
             'ornaments' => true,
             'styleset' => true,
             'stylistic' => true,
             'swash' => true,
         ],
-        'font-palette-values'
-        => [
+        'font-palette-values' =>
+        [
             'base-palette' => true,
             'font-family' => true,
             'override-colors' => true,
         ],
-        'function'
-        => [
+        'function' =>
+        [
             'result' => true,
         ],
-        'import'
-        => [
+        'import' =>
+        [
             'layer' => true,
             'supports' => true,
         ],
-        'media'
-        => [
+        'media' =>
+        [
             '-webkit-device-pixel-ratio' => true,
             '-webkit-max-device-pixel-ratio' => true,
             '-webkit-min-device-pixel-ratio' => true,
@@ -103,6 +102,7 @@ class AtRulesPropertiesReferential extends AbstractReferential
             'overflow-block' => true,
             'overflow-inline' => true,
             'pointer' => true,
+            'prefers-bold-text' => true,
             'prefers-color-scheme' => true,
             'prefers-contrast' => true,
             'prefers-reduced-data' => true,
@@ -117,28 +117,44 @@ class AtRulesPropertiesReferential extends AbstractReferential
             'video-dynamic-range' => true,
             'width' => true,
         ],
-        'page'
-        => [
+        'page' =>
+        [
+            'bottom-center' => true,
+            'bottom-left' => true,
+            'bottom-left-corner' => true,
+            'bottom-right' => true,
+            'bottom-right-corner' => true,
+            'left-bottom' => true,
+            'left-middle' => true,
+            'left-top' => true,
             'page-margin-safety' => true,
             'page-orientation' => true,
+            'right-bottom' => true,
+            'right-middle' => true,
+            'right-top' => true,
             'size' => true,
+            'top-center' => true,
+            'top-left' => true,
+            'top-left-corner' => true,
+            'top-right' => true,
+            'top-right-corner' => true,
         ],
-        'property'
-        => [
+        'property' =>
+        [
             'inherits' => true,
             'initial-value' => true,
             'syntax' => true,
         ],
-        'supports'
-        => [
+        'supports' =>
+        [
             'at-rule' => true,
             'font-format' => true,
             'font-tech' => true,
             'named-feature' => true,
             'selector' => true,
         ],
-        'view-transition'
-        => [
+        'view-transition' =>
+        [
             'navigation' => true,
             'types' => true,
         ],
